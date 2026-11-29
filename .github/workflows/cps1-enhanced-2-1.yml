@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: cps1-enhanced-2-1
+  group: jotego-llapi-quartus
   cancel-in-progress: false
 jobs:
   candidate:
