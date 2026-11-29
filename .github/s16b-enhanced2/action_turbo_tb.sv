@@ -1,5 +1,5 @@
 // Test all physical input modes at the synchronized reader output.
-// Dedicated LLAPI Hold and speed tests run separately in autofire_tb.
+// Dedicated LLAPI Hold and speed tests run separately in altbeast-autofire-tb.sv.
 module six_turbo_tb;
     reg clk=0, rst=1, vb=0, osd=0;
     reg [2:0] mode=0;
@@ -101,7 +101,7 @@ module six_turbo_tb;
         repeat(2) tap(1); check_button(1,4,12);
         tap(1); check_button(1,4,6);
         rst=1; settle; rst=0; settle; check_button(1,4,12);
-        $display("PASS: Sega System 16A exposed digital actions and individual SNAC per-button toggle on/off, 6 interfaces, independent P1/P2, USB/LLAPI passthrough, OSD/coin/Start, release, bounce, reset and mode changes");
+        $display("PASS: Sega System 16B exposed digital actions and individual SNAC per-button toggle on/off, 6 interfaces, independent P1/P2, USB/LLAPI passthrough, OSD/coin/Start, release, bounce, reset and mode changes");
         $finish;
     end
 endmodule
