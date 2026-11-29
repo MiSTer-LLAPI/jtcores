@@ -1,0 +1,36 @@
+name: LLAPI reviewed build queue
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Inspect the queue without dispatching builds or changing state
+        type: boolean
+        required: true
+        default: true
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: llapi-enhanced-queue-controller
+  cancel-in-progress: false
+jobs:
+  inspect-and-dispatch:
+    if: github.repository == 'MiSTer-LLAPI/jtcores' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/llapi-queue
+      - name: Inspect reviewed candidates and use at most one build slot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QUEUE_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ "$QUEUE_DRY_RUN" != true ]]; then args+=(--apply); fi
+          python3 .github/llapi-queue/queue.py "${args[@]}"

@@ -9,6 +9,8 @@ on:
     - cron: '0 1 * * *' # GitHub cron is UTC; 3am in GMT+2
 jobs:
   check_schedule:
+    # Keep upstream automation; forks must explicitly request the full matrix.
+    if: github.repository == 'jotego/jtcores' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
       actions: read
