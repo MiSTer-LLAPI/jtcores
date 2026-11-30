@@ -1,0 +1,198 @@
+{
+  "base_upstream": "660989b25f735814224dc3535db931041861f568",
+  "base_repository": "jotego/jtcores",
+  "accepted_integration": "9b87437e8fd188ddabbd41b25b6bee0013ed1e3f",
+  "accepted_run": 44914033124,
+  "candidate_branch": "test-ajax-llapi12",
+  "candidate_id": "ajax-llapi12",
+  "patches": [
+    {
+      "file": "enhanced.patch",
+      "sha256": "8ee52b3eda6f76cf092d9d99eb08c2324560bfb8a7ac005e9c25a2ff54bcb9a6",
+      "result": "accepted"
+    },
+    {
+      "file": "llapi-1.2.patch",
+      "sha256": "58b0c115dc01f3b4647d70baefe514bcb6fa76c87b735e65236a84f069bd1a77",
+      "result": "candidate"
+    }
+  ],
+  "before": {
+    "cores/ajax/cfg/macros.def": "ba03aeed25f66bffa7e71a34769c3e0fb9c0ccaa6c5885b29816cb338394218d",
+    "cores/ajax/cfg/msg": "92c4fa96f7f1f2cbe8da3395e8dadfae894474376445a1fa22dc6f4ce58be1c6",
+    "modules/jtframe/hdl/jtframe_board.v": "5fb3f986e5aa868ae7f207d028b389f1900491d552e826c7fdc6d2953bb6ef6f",
+    "modules/jtframe/src/jtframe/cfgstr/cfgstr.go": "7f74dfb1396d26694ca3614e3952d7b9aca304ce166db499a36762a9158fc647",
+    "modules/jtframe/src/jtframe/cfgstr/enhanced_rom_test.go": null,
+    "modules/jtframe/target/mister/cfg/files.yaml": "37a48e894bcba0a7d3e128cef343619b05c1158b93d0aeb415a29bd732f598c7",
+    "modules/jtframe/target/mister/cfgstr": "1ba2a401e6b9319cc1cc89df10186fdfe64d6634ab460aeab9102dd46785bc4e",
+    "modules/jtframe/target/mister/hdl/joydb15.v": "b5f13cb77ac96389fec58da9eeb3397420155fb22b0bdd9413befc69792f14ac",
+    "modules/jtframe/target/mister/hdl/jtframe_emu.sv": "4a37e8359c3abbc53860a50112c93131441ee4f7b4518fb01ff0a53085641041",
+    "modules/jtframe/target/mister/hdl/jtframe_llapi_arcade.sv": null,
+    "modules/jtframe/target/mister/hdl/jtframe_llapi_protocol.sv": null,
+    "modules/jtframe/target/mister/hdl/jtframe_mister.sv": "2bd79ba94a220f26e6bff2d3694a82e9e417e0e9f7d3c805cf809dd38f59d827",
+    "modules/jtframe/target/mister/hdl/jtframe_mister_status.v": "a8c21f246fea8e47b5be2ba0f77b23b6f2e7822f1d4a920387d894493bcffda2",
+    "modules/jtframe/target/mister/hdl/jtframe_serial_arcade.sv": null,
+    "modules/jtframe/target/mister/hdl/jtframe_snac_turbo.sv": null,
+    "modules/jtframe/target/mister/hdl/sys/hps_io.sv": "58bacafea594f04f2b05c66efea4186e75d2d32e68ead05af005b29296e570aa",
+    "modules/jtframe/target/mister/syn/llapi_arcade.sdc": null
+  },
+  "accepted": {
+    "cores/ajax/cfg/macros.def": "061c5806e928c8c20b5ae53abbceec9bea29a144974365d0382f2b6e7b8f256f",
+    "cores/ajax/cfg/msg": "92c4fa96f7f1f2cbe8da3395e8dadfae894474376445a1fa22dc6f4ce58be1c6",
+    "modules/jtframe/hdl/jtframe_board.v": "857e711fcd41cafc0f4ce1628fb6eff491b821f778bf685a201d8ac763c5b060",
+    "modules/jtframe/src/jtframe/cfgstr/cfgstr.go": "4ca6e7364c3c921166cfc95c7d71092aee67a81e7901b2c3e5c59fe35cdac6ad",
+    "modules/jtframe/src/jtframe/cfgstr/enhanced_rom_test.go": "fda35bb4870c8f9a434628a5006dfe19c37f99063bb70c506d35547831fc06c2",
+    "modules/jtframe/target/mister/cfg/files.yaml": "76db90b0fc6072aef3893a4c2438991944bf13ba4d30972b5ccc8be6191d85d8",
+    "modules/jtframe/target/mister/cfgstr": "7aad44f03057edc9a7f69a427a66fe5120ce1c3d36e809b80316ccb343c299b8",
+    "modules/jtframe/target/mister/hdl/joydb15.v": "dd9ce56acd2aa5b3a07ccd56aaf5ef4c46d63724103e4d870937c7278a1d7a16",
+    "modules/jtframe/target/mister/hdl/jtframe_emu.sv": "725f177c50d9754dd758c3f5e10d6a52b55a7b62574a3a21eb1496c7f8d994e8",
+    "modules/jtframe/target/mister/hdl/jtframe_llapi_arcade.sv": "5653586a496236565652eebfea0541b30085975ce20f2b2427b8f0f522011a8e",
+    "modules/jtframe/target/mister/hdl/jtframe_llapi_protocol.sv": "663fec20a1bb8a799f7b883adcc4d09dc02e8ca60d60760e352abe2b7e23abee",
+    "modules/jtframe/target/mister/hdl/jtframe_mister.sv": "d5454fc1bd9294254a9a6327cbf3fb0ddc48c021bd5a5a257e7f01640c72e7cc",
+    "modules/jtframe/target/mister/hdl/jtframe_mister_status.v": "290341afa23493dca7ce80f7de9d3f039a2548bd09a0b565fbfda24d531b5e5c",
+    "modules/jtframe/target/mister/hdl/jtframe_serial_arcade.sv": "c2d754cc69de8c8f17bead80432fee210c4d48fd6072ebc37671686291c37f4d",
+    "modules/jtframe/target/mister/hdl/sys/hps_io.sv": "904fbf859b2f578b31ca4d46cb8792839e4c1abb38ccc6f41151fdb8ffecf28f",
+    "modules/jtframe/target/mister/syn/llapi_arcade.sdc": "46d10c7d3ba22157eeb7deb2eb81307203cf88619193c1da93d09a0247e9f170"
+  },
+  "candidate": {
+    "cores/ajax/cfg/macros.def": "361955f82832eb7539d3798ff130a25b29f943bafbb4f6f215ada987b153d894",
+    "cores/ajax/cfg/msg": "be75777743273a4f3bb52904c381bff165ed4c87d12319a204f5ba7a15fb659e",
+    "modules/jtframe/hdl/jtframe_board.v": "1aab7b9a8b23995567f8ba7ad9919619ec3abf2bc474662997cf29d27aececdb",
+    "modules/jtframe/src/jtframe/cfgstr/cfgstr.go": "4ca6e7364c3c921166cfc95c7d71092aee67a81e7901b2c3e5c59fe35cdac6ad",
+    "modules/jtframe/src/jtframe/cfgstr/enhanced_rom_test.go": "fda35bb4870c8f9a434628a5006dfe19c37f99063bb70c506d35547831fc06c2",
+    "modules/jtframe/target/mister/cfg/files.yaml": "f00a5fc3db2215e3b10c2560521dd6aa1462c18336a229dc35b5c9e4fbf4bff5",
+    "modules/jtframe/target/mister/cfgstr": "35c238d23ba6224dce895b89fd8a23d214c1008b424f7e87bed9dd6de4760f3b",
+    "modules/jtframe/target/mister/hdl/joydb15.v": "dd9ce56acd2aa5b3a07ccd56aaf5ef4c46d63724103e4d870937c7278a1d7a16",
+    "modules/jtframe/target/mister/hdl/jtframe_emu.sv": "725f177c50d9754dd758c3f5e10d6a52b55a7b62574a3a21eb1496c7f8d994e8",
+    "modules/jtframe/target/mister/hdl/jtframe_llapi_arcade.sv": "90d86d4fb9a81f4a60cb2167e91f5c95e2c5754780a2537bb936b5bdf97ca363",
+    "modules/jtframe/target/mister/hdl/jtframe_llapi_protocol.sv": "e25b23648bab350b452ddf95bc0c02bc0d53407a7751d3ca95de125f6c5de88a",
+    "modules/jtframe/target/mister/hdl/jtframe_mister.sv": "d5454fc1bd9294254a9a6327cbf3fb0ddc48c021bd5a5a257e7f01640c72e7cc",
+    "modules/jtframe/target/mister/hdl/jtframe_mister_status.v": "39b98fae3c1eda0c24dd6d70600b93f997f1e4972c061c4f5c4fdffc9528aa6d",
+    "modules/jtframe/target/mister/hdl/jtframe_serial_arcade.sv": "102d7195cebada226860aa6913102a6e04d024754c133401a9e3be6f3d97b4dd",
+    "modules/jtframe/target/mister/hdl/jtframe_snac_turbo.sv": "c1076b6c67f87148c58de666a49c2188bf28a78bfabf89d4f01d8ba56d9bada1",
+    "modules/jtframe/target/mister/hdl/sys/hps_io.sv": "904fbf859b2f578b31ca4d46cb8792839e4c1abb38ccc6f41151fdb8ffecf28f",
+    "modules/jtframe/target/mister/syn/llapi_arcade.sdc": "46d10c7d3ba22157eeb7deb2eb81307203cf88619193c1da93d09a0247e9f170"
+  },
+  "component_comparison": {
+    "approved_reference_source": "8c6b9ccff04f45b6ca52bafb6ea3da9f309d3095",
+    "approved_reference_run": 46426658388,
+    "fourteen_shared_components_match_approved_black_tiger": true,
+    "historical_shared_components_match_predecessor_including_absent_helper": true,
+    "driver_matches_accepted_black_tiger": "e25b23648bab350b452ddf95bc0c02bc0d53407a7751d3ca95de125f6c5de88a",
+    "mapper_matches_accepted_black_tiger": "90d86d4fb9a81f4a60cb2167e91f5c95e2c5754780a2537bb936b5bdf97ca363",
+    "serial_matches_accepted_black_tiger": "102d7195cebada226860aa6913102a6e04d024754c133401a9e3be6f3d97b4dd",
+    "snac_helper_matches_accepted_black_tiger": "c1076b6c67f87148c58de666a49c2188bf28a78bfabf89d4f01d8ba56d9bada1",
+    "text_exception": {
+      "file": "modules/jtframe/target/mister/cfgstr",
+      "sha256": "35c238d23ba6224dce895b89fd8a23d214c1008b424f7e87bed9dd6de4760f3b",
+      "scope": "CORENAME==JTAJAX only; BTN4 for Machine Gun; else retains accepted help. No HDL or mapper change.",
+      "non_ajax_actual_generation_byte_equal_cases": 4,
+      "ajax_exact_help_change_cases": 2,
+      "comparison_proof_sha256": "f44e769236e603e77f6f7db16a62e84f41712c7322ed4a550c757b05ba63227f"
+    },
+    "constraints": "All existing Ajax and global PLL/SDC/clock files unchanged from the accepted historical source.",
+    "game": "All29 original Ajax files other than cfg/macros.def and cfg/msg preserved byte for byte.",
+    "interface": "3 actions and a single game joystick preserved; no JOIN_JOYSTICKS or inferred P2 route.",
+    "generated_MCLK_Hz": 48000000,
+    "core_macros_preserved": [
+      "JTFRAME_BUTTONS=3",
+      "JTFRAME_JOY_DURL",
+      "JTFRAME_HEADER=8",
+      "JTFRAME_CREDITS_PAGES=4",
+      "JTFRAME_VERTICAL",
+      "JTFRAME_PXLCLK=6",
+      "JTFRAME_STEREO"
+    ],
+    "credits": {
+      "original_lines": 122,
+      "candidate_lines": 127,
+      "capacity_lines": 128,
+      "pages": 4,
+      "all_original_bytes_preserved_by_removing_only_added_credit_block": true,
+      "last_original_author_retained_in_generated_hex": "Vitor Duarte"
+    }
+  },
+  "public_distribution": {
+    "repository": "MiSTer-LLAPI/LLAPI_folder_MiSTer",
+    "reviewed_main": "1de6871d17b500e313048abde9cf31269812a6af",
+    "reviewed_develop": "2a2bc044b10cd1b63ef27d0c9a1652ddc02eba8c",
+    "rbf": {
+      "name": "jtajax_llapi10.rbf",
+      "bytes": 3128844,
+      "sha256": "ddc26734c158ca92f19f69db73463dbe67de85411863c0288326ada626964385",
+      "git_blob": "336194e4e25928672a13e4126111948acbd0a931"
+    },
+    "mras": {
+      "Ajax.mra": {
+        "setname": "ajax",
+        "bytes": 6644,
+        "sha256": "39da0bd47560015e8064f7feaee83f953d0f8ea8a8abec88c9a89b59c4fb192b",
+        "git_blob": "5bf76fd6e0a7f12f5de5f2a9bb61288f8a361721"
+      }
+    },
+    "aggregate": "Enhanced-Arcade-1.0.zip",
+    "current_menu": "Enhanced Core:1.0",
+    "current_driver": "LLAPI Driver:0.5.0"
+  },
+  "status": "LOCAL_SOURCE_PREPARED_NOT_COMPILED_OR_PUBLISHED",
+  "hardware_validation": "pending",
+  "new_build_timing": "pending; no FPGA compilation invoked",
+  "predecessor_gate": "Do not push, queue, dispatch or publish Ajax before the reviewed Bionic Commando continuation has been published and verified in Update All.",
+  "mra_source_contract": {
+    "repository": "jotego/jtbin",
+    "commit": "a1486684eed33a6c54f20bb445c313aed4fa6d56",
+    "path": "mra/Ajax.mra",
+    "sha256": "3bd79f9abb7d9cdd26bc62bbac79b5b138d25f3a7c6809a1344c95804485942d",
+    "bytes": 6636,
+    "count": 1,
+    "players": 2,
+    "actions": [
+      "Machine Gun",
+      "Missile",
+      "Super Weapon"
+    ],
+    "buttons_default": "A,B,X,Start,Select,-",
+    "inline_header_bytes": 8,
+    "header_hex": "00 00 00 00 00 00 00 00",
+    "rom0_first_named_parts": [
+      {
+        "tag": "part",
+        "attributes": {
+          "name": "770_m01.n11",
+          "crc": "4a64e53a"
+        },
+        "text": ""
+      },
+      {
+        "tag": "part",
+        "attributes": {
+          "name": "770_l02.n12",
+          "crc": "ad7d592b"
+        },
+        "text": ""
+      }
+    ],
+    "rom1_part_hex": "21 80",
+    "switches_default": "ff,5a,ff",
+    "upright_controls_bit": 17,
+    "upright_controls_default": "Single",
+    "transformation": "Only <rbf>jtajax</rbf> to <rbf>jtajax_llapi10</rbf>",
+    "public_bytes_preserved": true
+  },
+  "inherited_limitation": {
+    "name": "Inherited game-side P2 joystick port absent",
+    "preserved_behavior": "Only joystick1[6:0] is connected to jtajax_main. 0x0100 is not selected and reads 8hff. P2 Start/Coin remain in the cabinet byte. No JOIN_JOYSTICKS or independent P2 game bus is added.",
+    "evidence": {
+      "pinned_local_main_sha256": "cf4579f4651d57c95df8aad6e8d907b8c87cc281e4cbbd6e5dc0c13399d03495",
+      "pinned_local_mame_doc_sha256": "17b4956f3b6c0a03207dfe08006ab741ef2d6a75b88f31e630ee8e0001fa014a",
+      "current_upstream_head": "c67a931e96a0ab0635b32427de485cad4429f83d",
+      "current_upstream_main_sha256": "cf4579f4651d57c95df8aad6e8d907b8c87cc281e4cbbd6e5dc0c13399d03495",
+      "current_upstream_same_main_bytes": true,
+      "mame_reference_url": "https://raw.githubusercontent.com/mamedev/mame/a914b3e285d65bfc84b7530b8917c24efe9dfa08/src/mame/konami/ajax.cpp",
+      "mame_reference_sha256": "8a3ff6c336b48a353995a5fd99bffdc8218f390ca0aea8424ea44199827cf0b5",
+      "root_primary_crosscheck_sha256": "4cbf49d93330615d9a691ffc91d9a13e8f9b0a5a3b5fdd9766a51fe9545a1517"
+    },
+    "MRA": "players2 does not prove independent game joystick routes. The preserved Upright Controls bit17 defaults to Single (1), while MAME documents P2 at0x0100 for supported cabinet/control variants. Dual/Cocktail operation is not established by this migration.",
+    "publication_note": "Document this inherited limit; do not advertise two independent game joystick routes or fix cabinet hardware by inference."
+  }
+}

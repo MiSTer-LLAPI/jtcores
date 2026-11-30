@@ -1,0 +1,52 @@
+{
+  "base_upstream": "660989b25f735814224dc3535db931041861f568",
+  "base_repository": "jotego/jtcores",
+  "accepted_branch": "test-ajax-enhanced-v1",
+  "accepted_integration": "9b87437e8fd188ddabbd41b25b6bee0013ed1e3f",
+  "accepted_run": 44914033124,
+  "accepted_run_attempt": 1,
+  "workflow": {
+    "url": "https://github.com/MiSTer-LLAPI/jtcores/blob/9b87437e8fd188ddabbd41b25b6bee0013ed1e3f/.github/workflows/ajax-enhanced.yml",
+    "sha256": "a89b62110aa1161ecc5f63aeb6ca9d133cb95d7ea8709304b6ce867696ccc5b2"
+  },
+  "shared_workflow": {
+    "url": "https://github.com/MiSTer-LLAPI/jtcores/blob/a5d760a27c09aea53071788038d8a66512365be8/.github/workflows/contra-poll-diagnostic.yml",
+    "sha256": "5b05b8257f1464ab6336ad941fea20f26fb32ea668f47eb3c7f2f264fcbd1a57",
+    "steps_replayed": [
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "overlay_gzip": {
+    "url": "https://github.com/MiSTer-LLAPI/jtcores/blob/a5d760a27c09aea53071788038d8a66512365be8/.github/workflows/contra-p1-overlay.sh.gz",
+    "sha256": "4f78567b47fd4654c9d431c5b658885f8fbdeb490ca8306373a5201f2edfd85b"
+  },
+  "final_override_compressed_sha256": "0731bb5551662d517967045245291b7c39398546fe21b65dcc73a5db8e0b91ce",
+  "final_override_files": {
+    "modules/jtframe/target/mister/cfgstr": "7aad44f03057edc9a7f69a427a66fe5120ce1c3d36e809b80316ccb343c299b8",
+    "modules/jtframe/target/mister/hdl/jtframe_llapi_protocol.sv": "663fec20a1bb8a799f7b883adcc4d09dc02e8ca60d60760e352abe2b7e23abee",
+    "modules/jtframe/target/mister/hdl/jtframe_mister.sv": "d5454fc1bd9294254a9a6327cbf3fb0ddc48c021bd5a5a257e7f01640c72e7cc",
+    "modules/jtframe/target/mister/hdl/jtframe_llapi_arcade.sv": "5653586a496236565652eebfea0541b30085975ce20f2b2427b8f0f522011a8e",
+    "modules/jtframe/target/mister/hdl/jtframe_serial_arcade.sv": "c2d754cc69de8c8f17bead80432fee210c4d48fd6072ebc37671686291c37f4d",
+    "modules/jtframe/target/mister/hdl/sys/hps_io.sv": "904fbf859b2f578b31ca4d46cb8792839e4c1abb38ccc6f41151fdb8ffecf28f",
+    "cores/1944/cfg/macros.def": "c5c2a9731060de5f78cca19f3e2d757a39ff9855fd16c9961acaa875a47cbe41"
+  },
+  "ajax_configuration_step": 8,
+  "delivery_adaptations": [
+    "Temporary enhanced.patch redirected into the proof directory only.",
+    "Pinned overlay gzip read from the historical branch and hash-verified; same decompressed script executed without curl."
+  ],
+  "compiled_source_patch_paths": 87,
+  "compiled_source_patch_sha256": "8ee52b3eda6f76cf092d9d99eb08c2324560bfb8a7ac005e9c25a2ff54bcb9a6",
+  "local_reconstruction_commit": "42a5c27f9b76cff6f9adce2df8befad9c1260f9c",
+  "local_reconstruction_tree": "f75bd43f2b3225b3080ecaa468f36015f7a6378e",
+  "historical_original_whitespace_preserved": true,
+  "excluded_diagnostic_outputs": [
+    "comparison-provenance/ (moved to proof)",
+    "LLAPI-VERSION.json (ignored historical metadata moved to proof)"
+  ],
+  "proof": "ajax-continuation-2026-11-30/effective-preparation/HISTORICAL_RECONSTRUCTION_EXECUTION.json",
+  "new_FPGA_build_performed": false
+}
