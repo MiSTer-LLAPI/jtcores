@@ -1,0 +1,155 @@
+{
+  "base_upstream": "ea0ef4e973a0010cc697090196251c4962846814",
+  "accepted_integration": "41902ab79867d00a88ccf056be10b815e60b1316",
+  "accepted_run": 45268039501,
+  "prepared_integration": "1540c97b4d893781054a7953fa481fe2bd8e10aa",
+  "candidate_branch": "test-pktgal-llapi12",
+  "candidate_id": "pktgal-llapi12",
+  "patches": [
+    {
+      "file": "enhanced.patch",
+      "sha256": "9fe7239fca5078d0be2daba04643422cb1f98520ad730f46572c3c31cfd0bb3a",
+      "result": "accepted"
+    },
+    {
+      "file": "enhanced-2.1.patch",
+      "sha256": "5eeeabc72fdaaa0433778b4f46a5ff02b2450650ea1cdaa5f20a8bfd99b99126",
+      "result": "prepared"
+    },
+    {
+      "file": "llapi-1.2.patch",
+      "sha256": "03ca9661fbbb3dec82a8a63be3b54786373105a5e93bae20dc57a05160f4ad2c",
+      "result": "candidate"
+    }
+  ],
+  "before": {
+    "cores/pktgal/cfg/macros.def": "ad6d80aa4ae9b6fbcc44d74b80d23a40f96684dbf6fd5441021ca6f5d91189dd",
+    "cores/pktgal/cfg/msg": "ec586705c22aada899aa7f8dd9ac985c7d3fc0b0f0323f13fed3a9cdaf2a9a65",
+    "modules/jtframe/hdl/jtframe_board.v": "2c3938fbfe21e13ad6dc09b7abdc869110f0656ebd16e4e0f1a2c6ef64a144e0",
+    "modules/jtframe/src/jtframe/cfgstr/cfgstr.go": "7f74dfb1396d26694ca3614e3952d7b9aca304ce166db499a36762a9158fc647",
+    "modules/jtframe/src/jtframe/cfgstr/enhanced_rom_test.go": null,
+    "modules/jtframe/target/mister/cfg/files.yaml": "57d4b1335faf1db7e5d3e93304471e5db87dd594d5da1801b3ee285c1de5ddb8",
+    "modules/jtframe/target/mister/cfgstr": "9e820ca21b646a81ab3671b995b4aa7a68b0bc5091d9946b7b6123df1394a0d5",
+    "modules/jtframe/target/mister/hdl/joydb15.v": "b5f13cb77ac96389fec58da9eeb3397420155fb22b0bdd9413befc69792f14ac",
+    "modules/jtframe/target/mister/hdl/jtframe_emu.sv": "4348995e631504119cc99b6021a67faa1853cd4a45064c710c823d4bd4bbc652",
+    "modules/jtframe/target/mister/hdl/jtframe_llapi_arcade.sv": null,
+    "modules/jtframe/target/mister/hdl/jtframe_llapi_protocol.sv": null,
+    "modules/jtframe/target/mister/hdl/jtframe_mister.sv": "c1ef6b388491e38dbb7cd1661f3e5d1138bf9c6ed73d747a58cead748617c8b4",
+    "modules/jtframe/target/mister/hdl/jtframe_mister_status.v": "d4515386a32321801770707d599c3ff1248b4c8c92b9c7eef3e584367fd50eba",
+    "modules/jtframe/target/mister/hdl/jtframe_serial_arcade.sv": null,
+    "modules/jtframe/target/mister/hdl/jtframe_snac_turbo.sv": null,
+    "modules/jtframe/target/mister/hdl/sys/hps_io.sv": "218fa5076b427cfc0b659c6a10c0d2a9b16b4591b366d48ef5d87bf692ec25ad",
+    "modules/jtframe/target/mister/syn/llapi_arcade.sdc": null
+  },
+  "accepted": {
+    "cores/pktgal/cfg/macros.def": "58fdbd82b92b83ba7dc9544a160dccc3ab37d783ee25546206de3a77d323a111",
+    "cores/pktgal/cfg/msg": "f5930cef217cecbe4565a4bf4b4770234d03fcbd110338873be9025ed28322eb",
+    "modules/jtframe/hdl/jtframe_board.v": "6a4a9b28873f95a82e186a4b6fc24ab5c570d0280feb997a7e6b1751ca42bd8d",
+    "modules/jtframe/src/jtframe/cfgstr/cfgstr.go": "4ca6e7364c3c921166cfc95c7d71092aee67a81e7901b2c3e5c59fe35cdac6ad",
+    "modules/jtframe/src/jtframe/cfgstr/enhanced_rom_test.go": "fda35bb4870c8f9a434628a5006dfe19c37f99063bb70c506d35547831fc06c2",
+    "modules/jtframe/target/mister/cfg/files.yaml": "dcb1e0d8523a956fe46ab1f59ff5879578dbc96b2e9cd4348250b7ab1fde3036",
+    "modules/jtframe/target/mister/cfgstr": "7617a9beff7b2eef1e6b6601eb34b9dfc13e0ea02111725a385dc45c98e56202",
+    "modules/jtframe/target/mister/hdl/joydb15.v": "dd9ce56acd2aa5b3a07ccd56aaf5ef4c46d63724103e4d870937c7278a1d7a16",
+    "modules/jtframe/target/mister/hdl/jtframe_emu.sv": "abd16549468aa6e8e92be71bbf6dbb8e4e1e8b7864e7b5ef2f03dcb4b79617ea",
+    "modules/jtframe/target/mister/hdl/jtframe_llapi_arcade.sv": "90d86d4fb9a81f4a60cb2167e91f5c95e2c5754780a2537bb936b5bdf97ca363",
+    "modules/jtframe/target/mister/hdl/jtframe_llapi_protocol.sv": "33b37643c94f0f49c66c38504328821481f5f153ffd903a72f647b5cc89805aa",
+    "modules/jtframe/target/mister/hdl/jtframe_mister.sv": "860d019839d800a9fa042ba91cda86bffc0eafc0df6c0b2a7217b37f6a1424f5",
+    "modules/jtframe/target/mister/hdl/jtframe_mister_status.v": "8699df638b9eae305c939e88453ec491b2257a107633a650ebcd1c5eed1c42d9",
+    "modules/jtframe/target/mister/hdl/jtframe_serial_arcade.sv": "c2d754cc69de8c8f17bead80432fee210c4d48fd6072ebc37671686291c37f4d",
+    "modules/jtframe/target/mister/hdl/sys/hps_io.sv": "e7c2fbd81c00effac17523125c90dd71cf4bd0cab69f0d29a4c81d4fe70a6f7b",
+    "modules/jtframe/target/mister/syn/llapi_arcade.sdc": "46d10c7d3ba22157eeb7deb2eb81307203cf88619193c1da93d09a0247e9f170"
+  },
+  "prepared": {
+    "cores/pktgal/cfg/macros.def": "58fdbd82b92b83ba7dc9544a160dccc3ab37d783ee25546206de3a77d323a111",
+    "cores/pktgal/cfg/msg": "f5930cef217cecbe4565a4bf4b4770234d03fcbd110338873be9025ed28322eb",
+    "modules/jtframe/hdl/jtframe_board.v": "ecc2242095107158e9124c5bb892f1aa08246e2d92d6f272b9abdd58bbe473c3",
+    "modules/jtframe/src/jtframe/cfgstr/cfgstr.go": "4ca6e7364c3c921166cfc95c7d71092aee67a81e7901b2c3e5c59fe35cdac6ad",
+    "modules/jtframe/src/jtframe/cfgstr/enhanced_rom_test.go": "fda35bb4870c8f9a434628a5006dfe19c37f99063bb70c506d35547831fc06c2",
+    "modules/jtframe/target/mister/cfg/files.yaml": "9c8449106d0a9d398669c525b5b84c6db9931258a288f6540bd7d221adfa9267",
+    "modules/jtframe/target/mister/cfgstr": "2314d530de4814e435d8952540210d090e499a0bb8cea12878e5398becc18994",
+    "modules/jtframe/target/mister/hdl/joydb15.v": "dd9ce56acd2aa5b3a07ccd56aaf5ef4c46d63724103e4d870937c7278a1d7a16",
+    "modules/jtframe/target/mister/hdl/jtframe_emu.sv": "abd16549468aa6e8e92be71bbf6dbb8e4e1e8b7864e7b5ef2f03dcb4b79617ea",
+    "modules/jtframe/target/mister/hdl/jtframe_llapi_arcade.sv": "90d86d4fb9a81f4a60cb2167e91f5c95e2c5754780a2537bb936b5bdf97ca363",
+    "modules/jtframe/target/mister/hdl/jtframe_llapi_protocol.sv": "33b37643c94f0f49c66c38504328821481f5f153ffd903a72f647b5cc89805aa",
+    "modules/jtframe/target/mister/hdl/jtframe_mister.sv": "860d019839d800a9fa042ba91cda86bffc0eafc0df6c0b2a7217b37f6a1424f5",
+    "modules/jtframe/target/mister/hdl/jtframe_mister_status.v": "8699df638b9eae305c939e88453ec491b2257a107633a650ebcd1c5eed1c42d9",
+    "modules/jtframe/target/mister/hdl/jtframe_serial_arcade.sv": "c280ff1459ae78eda69c6803f6eba673f2843c2091937c2a12cd5a1cc694a8d2",
+    "modules/jtframe/target/mister/hdl/jtframe_snac_turbo.sv": "94a245d88817d0020d09875b5ce9e497e37a7793d58ccfd8653bc16025c5fa7c",
+    "modules/jtframe/target/mister/hdl/sys/hps_io.sv": "e7c2fbd81c00effac17523125c90dd71cf4bd0cab69f0d29a4c81d4fe70a6f7b",
+    "modules/jtframe/target/mister/syn/llapi_arcade.sdc": "46d10c7d3ba22157eeb7deb2eb81307203cf88619193c1da93d09a0247e9f170"
+  },
+  "candidate": {
+    "cores/pktgal/cfg/macros.def": "58fdbd82b92b83ba7dc9544a160dccc3ab37d783ee25546206de3a77d323a111",
+    "cores/pktgal/cfg/msg": "c907f7f2d1b74dfb6cdf7d87f65b782f0d7b1967828ff4104b13a28d636319d2",
+    "modules/jtframe/hdl/jtframe_board.v": "ecc2242095107158e9124c5bb892f1aa08246e2d92d6f272b9abdd58bbe473c3",
+    "modules/jtframe/src/jtframe/cfgstr/cfgstr.go": "4ca6e7364c3c921166cfc95c7d71092aee67a81e7901b2c3e5c59fe35cdac6ad",
+    "modules/jtframe/src/jtframe/cfgstr/enhanced_rom_test.go": "fda35bb4870c8f9a434628a5006dfe19c37f99063bb70c506d35547831fc06c2",
+    "modules/jtframe/target/mister/cfg/files.yaml": "9c8449106d0a9d398669c525b5b84c6db9931258a288f6540bd7d221adfa9267",
+    "modules/jtframe/target/mister/cfgstr": "07f95797e4f3b1d069b19fbf1784a262a1e308c419abe0f0aef5fd28a540f8a7",
+    "modules/jtframe/target/mister/hdl/joydb15.v": "dd9ce56acd2aa5b3a07ccd56aaf5ef4c46d63724103e4d870937c7278a1d7a16",
+    "modules/jtframe/target/mister/hdl/jtframe_emu.sv": "abd16549468aa6e8e92be71bbf6dbb8e4e1e8b7864e7b5ef2f03dcb4b79617ea",
+    "modules/jtframe/target/mister/hdl/jtframe_llapi_arcade.sv": "90d86d4fb9a81f4a60cb2167e91f5c95e2c5754780a2537bb936b5bdf97ca363",
+    "modules/jtframe/target/mister/hdl/jtframe_llapi_protocol.sv": "e25b23648bab350b452ddf95bc0c02bc0d53407a7751d3ca95de125f6c5de88a",
+    "modules/jtframe/target/mister/hdl/jtframe_mister.sv": "860d019839d800a9fa042ba91cda86bffc0eafc0df6c0b2a7217b37f6a1424f5",
+    "modules/jtframe/target/mister/hdl/jtframe_mister_status.v": "444244beca209b12bee073a205e3cc30b79a7452c457a8f2de45e2c5b6844ded",
+    "modules/jtframe/target/mister/hdl/jtframe_serial_arcade.sv": "102d7195cebada226860aa6913102a6e04d024754c133401a9e3be6f3d97b4dd",
+    "modules/jtframe/target/mister/hdl/jtframe_snac_turbo.sv": "c1076b6c67f87148c58de666a49c2188bf28a78bfabf89d4f01d8ba56d9bada1",
+    "modules/jtframe/target/mister/hdl/sys/hps_io.sv": "e7c2fbd81c00effac17523125c90dd71cf4bd0cab69f0d29a4c81d4fe70a6f7b",
+    "modules/jtframe/target/mister/syn/llapi_arcade.sdc": "46d10c7d3ba22157eeb7deb2eb81307203cf88619193c1da93d09a0247e9f170"
+  },
+  "component_comparison": {
+    "mapper_unchanged_1944": "90d86d4fb9a81f4a60cb2167e91f5c95e2c5754780a2537bb936b5bdf97ca363",
+    "driver_matches_s16b": "e25b23648bab350b452ddf95bc0c02bc0d53407a7751d3ca95de125f6c5de88a",
+    "driver_1944_diff": "comments only",
+    "snac_helper_matches_accepted_s16b_and_1944": "c1076b6c67f87148c58de666a49c2188bf28a78bfabf89d4f01d8ba56d9bada1",
+    "serial_wrapper_matches_1944": "102d7195cebada226860aa6913102a6e04d024754c133401a9e3be6f3d97b4dd"
+  },
+  "public_distribution": {
+    "main_commit": "5b84bea40e26cd3b7ebe03879b5ee008211385f2",
+    "source_archive": ".github/Enhanced-Jotego-2.0.zip",
+    "source_archive_sha256": "1e1711dbdf77dc1fcb1ba6aefd867d418b59344bd9471ec3c51f623f35677f6d",
+    "source_override": null,
+    "public_rbf": "jtpktgal_llapi20",
+    "rbf_sha256": "261304e5071a219588c922a9ae7ffe9ba1f377ac192df5f755c386eb6f3d15a3",
+    "mras": {
+      "Pocket Gal (Japan).mra": {
+        "sha256": "db9b4c5efdba3be8db5fd4aec69081cc5fb94919ad8f1665a5088873c2b567bf",
+        "setname": "pcktgal",
+        "bytes": 3895
+      },
+      "_alternatives/_Pocket Gal/Pocket Gal (Yada East bootleg).mra": {
+        "sha256": "c2d54634dbc01038cdaa87f258fe0a38d6347b2c6dc88591cbfcef579fef98db",
+        "setname": "pcktgalb",
+        "bytes": 3984
+      },
+      "_alternatives/_Pocket Gal/Pocket Gal - unknown card game.mra": {
+        "sha256": "e36fa52e4085a96eae91db484fd867da46ba513d59938083b4b398a23136213a",
+        "setname": "pcktgalba",
+        "bytes": 3932
+      },
+      "_alternatives/_Pocket Gal/Pocket Gal 2 (English).mra": {
+        "sha256": "4fbd7a21eeac1189cea415db6f2f582a40cdcef262309114290022870ad4daa8",
+        "setname": "pcktgal2",
+        "bytes": 3925
+      },
+      "_alternatives/_Pocket Gal/Pocket Gal 2 (Japanese).mra": {
+        "sha256": "caffc0a581300af3dd5c03fd95931dc6a2c166e7e068ae5c2829853e1fe3e398",
+        "setname": "pcktgal2j",
+        "bytes": 3928
+      },
+      "_alternatives/_Pocket Gal/Super Pool III (English).mra": {
+        "sha256": "402424ac81086aeafe9540712c2d78a58aca27d387d732c0b294f2b72bfd41a1",
+        "setname": "spool3",
+        "bytes": 3919
+      },
+      "_alternatives/_Pocket Gal/Super Pool III (I-Vics).mra": {
+        "sha256": "af34dd1b2571ca7c41f0222bd448743f0c24e7c35fcb03f4f846be72e916f37f",
+        "setname": "spool3i",
+        "bytes": 3935
+      }
+    }
+  },
+  "status": "prepared_local_only",
+  "hardware_validation": "pending",
+  "new_build_timing": "pending"
+}
