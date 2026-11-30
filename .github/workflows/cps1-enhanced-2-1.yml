@@ -39,6 +39,8 @@ jobs:
           git apply --check "$support/enhanced.patch"
           git apply --whitespace=nowarn "$support/enhanced.patch"
           git apply "$support/cps1-multiplayer.patch"
+          git apply --check "$support/cps1-hold-profile.patch"
+          git apply "$support/cps1-hold-profile.patch"
           mkdir -p tests/llapi pilot-reports
           cp "$support/build-cps1.sh" "$support/check-cps1-timing.py" tests/llapi/
       - name: Validate official MRAs and simulate six buttons
@@ -72,6 +74,13 @@ jobs:
             "$hdl/jtframe_serial_arcade.sv" "$hdl/jtframe_llapi_arcade.sv" \
             "$hdl/jtframe_snac_turbo.sv" "$hdl/jtframe_llapi_protocol.sv" \
             "$hdl/joydb15.v"
+          iverilog -g2012 -DJTFRAME_LLAPI_EXTRA_ACTIONS -DJTFRAME_ENHANCED_CONTROLS \
+            -DJTFRAME_LLAPI_HOLD_AUTOFIRE -DJTFRAME_SNAC_TURBO_MASK=63 \
+            -DJTFRAME_CPS1_MULTIPLAYER_AUTOFIRE -s cps1_hold_profile_tb -o /tmp/cps1-hold \
+            "$support/cps1-hold-profile-tb.sv" "$hdl/jtframe_serial_arcade.sv" \
+            "$hdl/jtframe_llapi_arcade.sv" "$hdl/jtframe_snac_turbo.sv" \
+            "$hdl/jtframe_llapi_protocol.sv" "$hdl/joydb15.v" "$hdl/jtframe_mister_status.v"
+          vvp -N /tmp/cps1-hold
       - name: Compile CPS1 and accept positive timing margins only
         working-directory: jtcores
         run: |
@@ -85,7 +94,8 @@ jobs:
           support=.github/cps1-enhanced2
           project=jtcores/cores/cps1/mister
           python3 "$support/verificar-autofire.py" "$project/cfgstr.hex" \
-            "$project/jtcps1.qsf" jtcores/modules/jtframe/target/mister/hdl/jtframe_mister.sv --static-only
+            "$project/jtcps1.qsf" jtcores/modules/jtframe/target/mister/hdl/jtframe_mister.sv \
+            --tb "$support/cps1-hold-profile-tb.sv" --top cps1_hold_profile_tb
           python3 "$support/check.py" menu "$project/cfgstr.hex"
           python3 "$support/check.py" package jtcores install
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
