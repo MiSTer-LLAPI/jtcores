@@ -1,4 +1,4 @@
-name: CPS1 Enhanced 2.1 LLAPI 1.2 - seeds 4-6
+name: CPS1 Enhanced 2.1 LLAPI 1.2 - priority mux seeds 4-6
 on:
   workflow_dispatch:
 permissions:
@@ -8,7 +8,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   candidate:
-    if: github.repository == 'MiSTer-LLAPI/jtcores' && github.ref == 'refs/heads/test-cps1-quiz-controls-seeds456'
+    if: github.repository == 'MiSTer-LLAPI/jtcores' && github.ref == 'refs/heads/test-cps1-priority-mux-seeds456'
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
@@ -37,6 +37,11 @@ jobs:
           git apply "$support/cps1-multiplayer.patch"
           git apply --check "$support/cps1-hold-profile.patch"
           git apply "$support/cps1-hold-profile.patch"
+          test "$(sha256sum "$support/sdram64-priority-mux.patch" | cut -d' ' -f1)" = 278e6e55b9414345372f8bbc068cfc43a0b5f0e18d34111309f18bffe4b87b30
+          test "$(sha256sum modules/jtframe/hdl/sdram/jtframe_sdram64.v | cut -d' ' -f1)" = c7a15f1a539b89cb391c961b086cbeeba8ee907176d48fc279ba05b330b6a0ce
+          git apply --check "$support/sdram64-priority-mux.patch"
+          git apply "$support/sdram64-priority-mux.patch"
+          test "$(sha256sum modules/jtframe/hdl/sdram/jtframe_sdram64.v | cut -d' ' -f1)" = b0d0ce2b2d4946fd6c7e8b8061d1ea3570fe5075649db72ee37c0205182fa1f2
           mkdir -p tests/llapi pilot-reports
           cp "$support/build-cps1.sh" "$support/check-cps1-timing.py" tests/llapi/
       - name: Validate reviewed MRAs and simulate CPS1 controls
@@ -79,6 +84,7 @@ jobs:
             "$hdl/jtframe_llapi_protocol.sv" "$hdl/joydb15.v" "$hdl/jtframe_mister_status.v"
           vvp -N /tmp/cps1-hold
           python3 "$support/run-quiz-test.py" jtcores /tmp/cps1-quiz
+          python3 "$support/run-sdram-mux-test.py" jtcores jtcores/pilot-reports/sdram64-mux
       - name: Compile CPS1 and require all five timing categories to pass
         working-directory: jtcores
         run: |
