@@ -63,10 +63,14 @@
       }
     },
     "cps1-multiplayer-llapi12:1e350126ee123523fa6d81bd8ff801970137e915": {
-      "at": "2026-11-30T02:22:05.097658+00:00",
+      "at": "2026-11-30T03:08:47.874950+00:00",
+      "conclusion": "failure",
       "review_sha256": "4373788a032dd4229ecbc87fc08525c60fc58d690b5badadbe9f893deeec24e1",
+      "run_attempt": 1,
+      "run_id": 46340441218,
+      "run_url": "https://github.com/MiSTer-LLAPI/jtcores/actions/runs/46340441218",
       "sha": "1e350126ee123523fa6d81bd8ff801970137e915",
-      "status": "dispatch_requested"
+      "status": "blocked_failed_run"
     },
     "cps1-multiplayer-llapi12:a6f0ce491a87615779aba7b695fa8bbefad340aa": {
       "accepted_seed": 3,
