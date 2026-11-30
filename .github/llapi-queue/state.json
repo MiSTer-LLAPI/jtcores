@@ -1,10 +1,35 @@
 {
   "candidates": {
     "altered-beast-llapi12:d7efd5f29979f53c411a9d7983e761635ccf6ab8": {
-      "at": "2026-11-30T00:04:08.156931+00:00",
+      "accepted_seed": 1,
+      "artifacts": {
+        "candidate": {
+          "archive_sha256": "6f0dbcfefee8862f0ea050ffcc1d1e297e7af620e8420a1d318a82a163a0488f",
+          "artifact_id": 15337390075
+        },
+        "reports": {
+          "archive_sha256": "e3020b6bfa9a517eb8170bc3c793067e6f4925d5d4c0dc3896a7ebdbb144a112",
+          "artifact_id": 15337500035
+        }
+      },
+      "at": "2026-11-30T00:26:48.879850+00:00",
+      "hardware_validation": "pending",
+      "mra_count": 8,
+      "publication": "not_performed",
+      "rbf_sha256": "b11bca902da7ee34b5b5506591ef1aa9a16102c036917fedf18c914176ad9570",
       "review_sha256": "0edd50a2e0e3ea9857318eadac9efcc4cdbe3037109e9983e949c6a402508cd7",
+      "run_attempt": 1,
+      "run_id": 46326691011,
+      "run_url": "https://github.com/MiSTer-LLAPI/jtcores/actions/runs/46326691011",
       "sha": "d7efd5f29979f53c411a9d7983e761635ccf6ab8",
-      "status": "dispatch_requested"
+      "status": "ready_for_publication",
+      "worst_slack_ns": {
+        "hold": 0.177,
+        "minimum pulse width": 0.62,
+        "recovery": 4.117,
+        "removal": 0.912,
+        "setup": 0.195
+      }
     }
   },
   "version": 1
