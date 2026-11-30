@@ -27,26 +27,6 @@
       ]
     },
     {
-      "id": "cps1-multiplayer-llapi12",
-      "enabled": true,
-      "branch": "test-cps1-quiz-controls-llapi12",
-      "sha": "1e350126ee123523fa6d81bd8ff801970137e915",
-      "workflow": "cps1-enhanced-2-1.yml",
-      "workflow_sha256": "c3a57ae33e0442e9179ab4ab08bf6d0076208d0cdcc2948e81e50f08c5ec11a9",
-      "candidate_artifact": "cps1-Enhanced-2.1",
-      "reports_artifact": "cps1-Enhanced-2.1-reports",
-      "mra_manifest": ".github/cps1-enhanced2/MRA-SHA256SUMS",
-      "mra_manifest_sha256": "4ba501a1f53edaa0cbdc1b69e3911ba0fcee65859fc5bbb7c658b9ae8731f776",
-      "mra_count": 31,
-      "source_rbf": "jtcps1",
-      "packaged_rbf": "jtcps1_llapi21",
-      "required_steps": [
-        "Validate reviewed MRAs and simulate CPS1 controls",
-        "Compile CPS1 and require all five timing categories to pass",
-        "Verify generated menu and package all 31 CPS1 games"
-      ]
-    },
-    {
       "id": "1944-llapi12",
       "enabled": true,
       "branch": "test-1944-enhanced-2-1",
@@ -86,6 +66,26 @@
         "Validate preserved MRAs and simulate Pocket Gal controls and LLAPI 1.2",
         "Compile Pocket Gal and require all five timing categories to pass",
         "Verify generated menu and package all seven Pocket Gal variants"
+      ]
+    },
+    {
+      "id": "cps1-multiplayer-llapi12",
+      "enabled": true,
+      "branch": "test-cps1-quiz-controls-llapi12",
+      "sha": "1e350126ee123523fa6d81bd8ff801970137e915",
+      "workflow": "cps1-enhanced-2-1.yml",
+      "workflow_sha256": "c3a57ae33e0442e9179ab4ab08bf6d0076208d0cdcc2948e81e50f08c5ec11a9",
+      "candidate_artifact": "cps1-Enhanced-2.1",
+      "reports_artifact": "cps1-Enhanced-2.1-reports",
+      "mra_manifest": ".github/cps1-enhanced2/MRA-SHA256SUMS",
+      "mra_manifest_sha256": "4ba501a1f53edaa0cbdc1b69e3911ba0fcee65859fc5bbb7c658b9ae8731f776",
+      "mra_count": 31,
+      "source_rbf": "jtcps1",
+      "packaged_rbf": "jtcps1_llapi21",
+      "required_steps": [
+        "Validate reviewed MRAs and simulate CPS1 controls",
+        "Compile CPS1 and require all five timing categories to pass",
+        "Verify generated menu and package all 31 CPS1 games"
       ]
     }
   ]
