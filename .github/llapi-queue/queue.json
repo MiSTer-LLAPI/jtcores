@@ -176,6 +176,27 @@
         "Compile Bionic Commando and require all five timing categories to pass",
         "Verify generated menu and package the preserved Bionic Commando launcher"
       ]
+    },
+    {
+      "id": "ajax-llapi12",
+      "enabled": true,
+      "branch": "test-ajax-llapi12",
+      "sha": "e8a69ff04f3c645bbc25afadc4c164301fbbe5f0",
+      "workflow": "ajax-enhanced-2-1.yml",
+      "workflow_sha256": "db236ba113481d837af03eaf45ebe8f15f3710624d06c2b01c8fb548839384af",
+      "candidate_artifact": "Ajax-Enhanced-2.1-LLAPI-1.2",
+      "reports_artifact": "Ajax-Enhanced-2.1-LLAPI-1.2-reports",
+      "mra_manifest": ".github/ajax-enhanced2/MRA-SHA256SUMS",
+      "mra_manifest_sha256": "3c6a600f52d97101056d576b19aea4beff6860f582264e6120714d874ff3ac2d",
+      "mra_count": 1,
+      "source_rbf": "jtajax",
+      "packaged_rbf": "jtajax_llapi10",
+      "required_steps": [
+        "Restore the accepted source and apply the reviewed LLAPI 1.2 changes",
+        "Validate preserved MRA and simulate Ajax controls and LLAPI 1.2",
+        "Compile Ajax and require all five timing categories to pass",
+        "Verify generated menu and package the preserved Ajax launcher"
+      ]
     }
   ]
 }
