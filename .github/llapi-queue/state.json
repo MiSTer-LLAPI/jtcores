@@ -63,10 +63,35 @@
       }
     },
     "biocom-llapi12:87f14e86d8f4eefe310c20077238d6fd1c589c63": {
-      "at": "2026-11-30T17:43:03.676064+00:00",
+      "accepted_seed": 1,
+      "artifacts": {
+        "candidate": {
+          "archive_sha256": "7d74ff12c8e510c61155b0053f9d5d25484bb65deb3a5226c3d5d19606e30848",
+          "artifact_id": 15405834549
+        },
+        "reports": {
+          "archive_sha256": "288aa74f0f862ad0b7906189778408bf41fe56ac1b18973785e446afb7ab506f",
+          "artifact_id": 15406034322
+        }
+      },
+      "at": "2026-11-30T18:14:03.193474+00:00",
+      "hardware_validation": "pending",
+      "mra_count": 1,
+      "publication": "not_performed",
+      "rbf_sha256": "a8aa88cb711dbe6afbe6d7c0a4275caad03e699fdc8aa84e7f4f12dfb74c3bbc",
       "review_sha256": "9950cf0be6358c6ee09f34c41693ea3eda773232768057ed3b2ba27d0a85d7fb",
+      "run_attempt": 1,
+      "run_id": 46476414527,
+      "run_url": "https://github.com/MiSTer-LLAPI/jtcores/actions/runs/46476414527",
       "sha": "87f14e86d8f4eefe310c20077238d6fd1c589c63",
-      "status": "dispatch_requested"
+      "status": "ready_for_publication",
+      "worst_slack_ns": {
+        "hold": 0.245,
+        "minimum pulse width": 0.694,
+        "recovery": 4.24,
+        "removal": 0.794,
+        "setup": 0.256
+      }
     },
     "black-tiger-llapi12:8c6b9ccff04f45b6ca52bafb6ea3da9f309d3095": {
       "accepted_seed": 1,
