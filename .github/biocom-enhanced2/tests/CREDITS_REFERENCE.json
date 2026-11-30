@@ -1,0 +1,10 @@
+{
+  "source_commit": "793e8cc46060cfcc6aaa63f494be35c6e2aaaaf6",
+  "source_prefix": ".github/pktgal-enhanced2/testes",
+  "copied_unchanged": {
+    "creditos_pausa.py": "01020acfef74c035160156155033aa186eaa105603440cb92e2c1ed230742255",
+    "creditos_select_tb.sv": "6608f1d45a7e084dd6f1c10add039326cb2bd44fe7d9b452b8e6d941526b5328",
+    "referencia/status-select.hex": "da2fbcdd412d0a406c35838b7d4cb302a67079c562ec1c2606fa8a861c9301fa"
+  },
+  "purpose": "Exercise the unchanged shared JTFRAME credits block and HPS status restore/forced repoll against the selected Bionic Commando source, using the reviewed Pocket Gal cases preserved byte for byte."
+}
