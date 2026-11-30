@@ -71,10 +71,10 @@
     {
       "id": "cps1-multiplayer-llapi12",
       "enabled": true,
-      "branch": "test-cps1-quiz-controls-seeds456",
-      "sha": "6c1a5c93eef9a1d153346db3cbc917d13d5ee846",
+      "branch": "test-cps1-priority-mux-seeds456",
+      "sha": "e6d1b68bd5960f6dee9eb7ddc7aeb98b835c5101",
       "workflow": "cps1-enhanced-2-1.yml",
-      "workflow_sha256": "b2b8e68f9a6ebd373df0872d493d8e6d1515a5bf2833b495ecbf3f4fdfe5de5f",
+      "workflow_sha256": "d08269fae1c00d28d657d104064918115afdf9e95574a83afbbddb1bd688514e",
       "candidate_artifact": "cps1-Enhanced-2.1",
       "reports_artifact": "cps1-Enhanced-2.1-reports",
       "mra_manifest": ".github/cps1-enhanced2/MRA-SHA256SUMS",
