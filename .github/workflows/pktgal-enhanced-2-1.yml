@@ -1,17 +1,14 @@
-name: Pocket Gal Enhanced 2.1
+name: Pocket Gal Enhanced 2.1 LLAPI 1.2
 on:
-  push:
-    branches: [test-pktgal-enhanced-2-1]
-    paths:
-      - '.github/workflows/pktgal-enhanced-2-1.yml'
-      - '.github/pktgal-enhanced2/**'
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: pocket-gal-enhanced-2-1
+  group: jotego-llapi-quartus
   cancel-in-progress: false
 jobs:
   candidate:
+    if: github.repository == 'MiSTer-LLAPI/jtcores' && github.ref == 'refs/heads/test-pktgal-llapi12'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
@@ -21,57 +18,51 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: .github/pktgal-enhanced2
-      - name: Check out official Pocket Gal release source
+      - name: Check out the approved Pocket Gal upstream base
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: jotego/jtcores
           ref: ea0ef4e973a0010cc697090196251c4962846814
           path: jtcores
           persist-credentials: false
-      - name: Verify official base and apply Pocket Gal integration
-        working-directory: jtcores
+      - name: Restore the accepted source and apply the reviewed LLAPI 1.2 changes
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = ea0ef4e973a0010cc697090196251c4962846814
-          git submodule update --init --recursive --depth 1 modules/jt12 modules/jtopl modules/jt5205
+          git -C jtcores submodule update --init --recursive --depth 1 modules/jt12 modules/jtopl modules/jt5205
           support="$GITHUB_WORKSPACE/.github/pktgal-enhanced2"
-          git apply --check "$support/enhanced.patch"
-          git apply --whitespace=nowarn "$support/enhanced.patch"
-          git apply --check "$support/enhanced-2.1.patch"
-          git apply "$support/enhanced-2.1.patch"
-          mkdir -p tests/llapi pilot-reports
-          cp "$support/build-pktgal.sh" "$support/check-pktgal-timing.py" tests/llapi/
-      - name: Simulate two-button controls, serial modes, Controller Guide, and pause credits
+          python3 "$support/check.py" apply jtcores
+          mkdir -p jtcores/tests/llapi jtcores/pilot-reports
+          cp "$support/build-pktgal.sh" "$support/check-pktgal-timing.py" jtcores/tests/llapi/
+      - name: Validate preserved MRAs and simulate Pocket Gal controls and LLAPI 1.2
         run: |
+          set -euo pipefail
           if ! command -v iverilog >/dev/null; then
             sudo apt-get update -qq
             sudo apt-get install -y iverilog
           fi
-          bash .github/pktgal-enhanced2/simulate.sh jtcores
-      - name: Compile Pocket Gal and verify all timing categories
+          python3 .github/pktgal-enhanced2/validate.py jtcores "$RUNNER_TEMP/pktgal-preflight"
+      - name: Compile Pocket Gal and require all five timing categories to pass
         working-directory: jtcores
         run: |
           docker run --rm --network host --entrypoint /bin/bash -v "$PWD:/jtcores" -w /jtcores "$BUILD_IMAGE" -ec '
             quartus_sh --version | tee pilot-reports/quartus-version.txt
             grep -Eq "20\.1\.1.*Build 720.*Lite Edition" pilot-reports/quartus-version.txt
             bash tests/llapi/build-pktgal.sh'
-      - name: Verify generated menu and package all official variants
+      - name: Verify generated menu and package all seven Pocket Gal variants
         run: |
-          python3 .github/pktgal-enhanced2/check.py menu jtcores/cores/pktgal/mister/cfgstr.hex
-          support="$PWD/.github/pktgal-enhanced2"
-          JTFRAME="$PWD/jtcores/modules/jtframe"
-          project="$PWD/jtcores/cores/pktgal/mister"
-          python3 "$support/verificar-autofire.py" "$project/cfgstr.hex" "$project/jtpktgal.qsf" "$JTFRAME/target/mister/hdl/jtframe_mister.sv" --tb "$support/snac_turbo_tb.sv" --top snac_turbo_tb
-          python3 "$support/verificar-autofire.py" "$project/cfgstr.hex" "$project/jtpktgal.qsf" "$JTFRAME/target/mister/hdl/jtframe_mister.sv" --tb "$support/snac_wires_tb.sv" --top snac_wires_tb
-          python3 .github/pktgal-enhanced2/check.py package jtcores install
+          set -euo pipefail
+          support=.github/pktgal-enhanced2
+          python3 "$support/validate.py" jtcores "$RUNNER_TEMP/pktgal-post-build" \
+            --post-build --generated-project jtcores/cores/pktgal/mister
+          python3 "$support/check.py" package jtcores install
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Pocket-Gal-Enhanced-2.1
+          name: Pocket-Gal-Enhanced-2.1-LLAPI-1.2
           path: install/
           if-no-files-found: error
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: Pocket-Gal-Enhanced-2.1-reports
+          name: Pocket-Gal-Enhanced-2.1-LLAPI-1.2-reports
           path: jtcores/pilot-reports/
           if-no-files-found: warn
