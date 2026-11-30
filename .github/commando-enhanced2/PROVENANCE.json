@@ -1,0 +1,106 @@
+{
+  "base_upstream": "b222692d4c0c9a26a6cb3c99c6820b1ed4a5d565",
+  "base_repository": "MiSTer-LLAPI/jtcores",
+  "accepted_integration": "d4c66f6abe85a530b9c85fabf7dad394e78517f9",
+  "accepted_run": 44740207902,
+  "candidate_branch": "test-commando-llapi12",
+  "candidate_id": "commando-llapi12",
+  "patches": [
+    {
+      "file": "enhanced.patch",
+      "sha256": "8ab29477228bdf4ed81b6c0c20cb8b20f1972665aa7c476ffd5e08dcc9ecc2d3",
+      "result": "accepted"
+    },
+    {
+      "file": "llapi-1.2.patch",
+      "sha256": "729bcd90c6f6c341046dad8de6f60b7e586d100bb6f8caaf53c39ef3a6eeef82",
+      "result": "candidate"
+    }
+  ],
+  "before": {
+    "cores/commnd/cfg/macros.def": "c869f2db6c6d91917a80a30905e196b6e5db6618b4d1d68ea5ed497dd14b236b",
+    "cores/commnd/cfg/msg": "783f41645fec0774dec22298dc778b64feb91912e11a49c128219638cd8116cc",
+    "modules/jtframe/hdl/jtframe_board.v": "5fb3f986e5aa868ae7f207d028b389f1900491d552e826c7fdc6d2953bb6ef6f",
+    "modules/jtframe/src/jtframe/cfgstr/cfgstr.go": "7f74dfb1396d26694ca3614e3952d7b9aca304ce166db499a36762a9158fc647",
+    "modules/jtframe/src/jtframe/cfgstr/enhanced_rom_test.go": null,
+    "modules/jtframe/target/mister/cfg/files.yaml": "37a48e894bcba0a7d3e128cef343619b05c1158b93d0aeb415a29bd732f598c7",
+    "modules/jtframe/target/mister/cfgstr": "1ba2a401e6b9319cc1cc89df10186fdfe64d6634ab460aeab9102dd46785bc4e",
+    "modules/jtframe/target/mister/hdl/joydb15.v": "b5f13cb77ac96389fec58da9eeb3397420155fb22b0bdd9413befc69792f14ac",
+    "modules/jtframe/target/mister/hdl/jtframe_emu.sv": "4a37e8359c3abbc53860a50112c93131441ee4f7b4518fb01ff0a53085641041",
+    "modules/jtframe/target/mister/hdl/jtframe_llapi_arcade.sv": null,
+    "modules/jtframe/target/mister/hdl/jtframe_llapi_protocol.sv": null,
+    "modules/jtframe/target/mister/hdl/jtframe_mister.sv": "2bd79ba94a220f26e6bff2d3694a82e9e417e0e9f7d3c805cf809dd38f59d827",
+    "modules/jtframe/target/mister/hdl/jtframe_mister_status.v": "a8c21f246fea8e47b5be2ba0f77b23b6f2e7822f1d4a920387d894493bcffda2",
+    "modules/jtframe/target/mister/hdl/jtframe_serial_arcade.sv": null,
+    "modules/jtframe/target/mister/hdl/jtframe_snac_turbo.sv": null,
+    "modules/jtframe/target/mister/hdl/sys/hps_io.sv": "58bacafea594f04f2b05c66efea4186e75d2d32e68ead05af005b29296e570aa",
+    "modules/jtframe/target/mister/syn/llapi_arcade.sdc": null
+  },
+  "accepted": {
+    "cores/commnd/cfg/macros.def": "1eed290c3bd7443dcbe4aee10d455f6696eb1486740301678072ea951a4720ca",
+    "cores/commnd/cfg/msg": "783f41645fec0774dec22298dc778b64feb91912e11a49c128219638cd8116cc",
+    "modules/jtframe/hdl/jtframe_board.v": "857e711fcd41cafc0f4ce1628fb6eff491b821f778bf685a201d8ac763c5b060",
+    "modules/jtframe/src/jtframe/cfgstr/cfgstr.go": "4ca6e7364c3c921166cfc95c7d71092aee67a81e7901b2c3e5c59fe35cdac6ad",
+    "modules/jtframe/src/jtframe/cfgstr/enhanced_rom_test.go": "fda35bb4870c8f9a434628a5006dfe19c37f99063bb70c506d35547831fc06c2",
+    "modules/jtframe/target/mister/cfg/files.yaml": "76db90b0fc6072aef3893a4c2438991944bf13ba4d30972b5ccc8be6191d85d8",
+    "modules/jtframe/target/mister/cfgstr": "7aad44f03057edc9a7f69a427a66fe5120ce1c3d36e809b80316ccb343c299b8",
+    "modules/jtframe/target/mister/hdl/joydb15.v": "dd9ce56acd2aa5b3a07ccd56aaf5ef4c46d63724103e4d870937c7278a1d7a16",
+    "modules/jtframe/target/mister/hdl/jtframe_emu.sv": "725f177c50d9754dd758c3f5e10d6a52b55a7b62574a3a21eb1496c7f8d994e8",
+    "modules/jtframe/target/mister/hdl/jtframe_llapi_arcade.sv": "5653586a496236565652eebfea0541b30085975ce20f2b2427b8f0f522011a8e",
+    "modules/jtframe/target/mister/hdl/jtframe_llapi_protocol.sv": "663fec20a1bb8a799f7b883adcc4d09dc02e8ca60d60760e352abe2b7e23abee",
+    "modules/jtframe/target/mister/hdl/jtframe_mister.sv": "d5454fc1bd9294254a9a6327cbf3fb0ddc48c021bd5a5a257e7f01640c72e7cc",
+    "modules/jtframe/target/mister/hdl/jtframe_mister_status.v": "290341afa23493dca7ce80f7de9d3f039a2548bd09a0b565fbfda24d531b5e5c",
+    "modules/jtframe/target/mister/hdl/jtframe_serial_arcade.sv": "c2d754cc69de8c8f17bead80432fee210c4d48fd6072ebc37671686291c37f4d",
+    "modules/jtframe/target/mister/hdl/sys/hps_io.sv": "904fbf859b2f578b31ca4d46cb8792839e4c1abb38ccc6f41151fdb8ffecf28f",
+    "modules/jtframe/target/mister/syn/llapi_arcade.sdc": "46d10c7d3ba22157eeb7deb2eb81307203cf88619193c1da93d09a0247e9f170"
+  },
+  "candidate": {
+    "cores/commnd/cfg/macros.def": "f5fa46412e334d43b06d488a5e68c9015c422884b570d3e4a3005acda9b204a9",
+    "cores/commnd/cfg/msg": "f217c72f3397e21e10f1f122864e73c46c9ffa47d54a87cf7f310833ab32a7cc",
+    "modules/jtframe/hdl/jtframe_board.v": "1aab7b9a8b23995567f8ba7ad9919619ec3abf2bc474662997cf29d27aececdb",
+    "modules/jtframe/src/jtframe/cfgstr/cfgstr.go": "4ca6e7364c3c921166cfc95c7d71092aee67a81e7901b2c3e5c59fe35cdac6ad",
+    "modules/jtframe/src/jtframe/cfgstr/enhanced_rom_test.go": "fda35bb4870c8f9a434628a5006dfe19c37f99063bb70c506d35547831fc06c2",
+    "modules/jtframe/target/mister/cfg/files.yaml": "f00a5fc3db2215e3b10c2560521dd6aa1462c18336a229dc35b5c9e4fbf4bff5",
+    "modules/jtframe/target/mister/cfgstr": "19d2b4ed439882dbceb302c7ac6aa650b2b310d093e4bbafbe277d7b0086ff00",
+    "modules/jtframe/target/mister/hdl/joydb15.v": "dd9ce56acd2aa5b3a07ccd56aaf5ef4c46d63724103e4d870937c7278a1d7a16",
+    "modules/jtframe/target/mister/hdl/jtframe_emu.sv": "725f177c50d9754dd758c3f5e10d6a52b55a7b62574a3a21eb1496c7f8d994e8",
+    "modules/jtframe/target/mister/hdl/jtframe_llapi_arcade.sv": "90d86d4fb9a81f4a60cb2167e91f5c95e2c5754780a2537bb936b5bdf97ca363",
+    "modules/jtframe/target/mister/hdl/jtframe_llapi_protocol.sv": "e25b23648bab350b452ddf95bc0c02bc0d53407a7751d3ca95de125f6c5de88a",
+    "modules/jtframe/target/mister/hdl/jtframe_mister.sv": "d5454fc1bd9294254a9a6327cbf3fb0ddc48c021bd5a5a257e7f01640c72e7cc",
+    "modules/jtframe/target/mister/hdl/jtframe_mister_status.v": "39b98fae3c1eda0c24dd6d70600b93f997f1e4972c061c4f5c4fdffc9528aa6d",
+    "modules/jtframe/target/mister/hdl/jtframe_serial_arcade.sv": "102d7195cebada226860aa6913102a6e04d024754c133401a9e3be6f3d97b4dd",
+    "modules/jtframe/target/mister/hdl/jtframe_snac_turbo.sv": "c1076b6c67f87148c58de666a49c2188bf28a78bfabf89d4f01d8ba56d9bada1",
+    "modules/jtframe/target/mister/hdl/sys/hps_io.sv": "904fbf859b2f578b31ca4d46cb8792839e4c1abb38ccc6f41151fdb8ffecf28f",
+    "modules/jtframe/target/mister/syn/llapi_arcade.sdc": "46d10c7d3ba22157eeb7deb2eb81307203cf88619193c1da93d09a0247e9f170"
+  },
+  "component_comparison": {
+    "driver_matches_accepted_pktgal": "e25b23648bab350b452ddf95bc0c02bc0d53407a7751d3ca95de125f6c5de88a",
+    "mapper_matches_accepted_pktgal": "90d86d4fb9a81f4a60cb2167e91f5c95e2c5754780a2537bb936b5bdf97ca363",
+    "serial_matches_accepted_pktgal": "102d7195cebada226860aa6913102a6e04d024754c133401a9e3be6f3d97b4dd",
+    "snac_helper_matches_accepted_pktgal": "c1076b6c67f87148c58de666a49c2188bf28a78bfabf89d4f01d8ba56d9bada1",
+    "immediate_repoll": "forced On in Enhanced fixed-options mode on both LLAPI ports",
+    "constraints": "all SDC and clock files unchanged from historical effective source",
+    "game": "all Commando game HDL unchanged",
+    "mister_hps": "historical jtframe_mister.sv and hps_io.sv unchanged",
+    "interface": "historical Commando status/video interface preserved; no CRT480I import"
+  },
+  "public_distribution": {
+    "main_commit": "5e7721e418af7fb82fba4e97e7e4e0bc4b7b65d7",
+    "public_rbf": "jtcommnd_llapi10",
+    "rbf_sha256": "482b8845ae2750c13144bb5f521e07792657811aaf8bd3c123fd730d7b3a7499",
+    "mras": {
+      "Commando.mra": {
+        "sha256": "6156202bcf1320fd74d8ae7a8362d08934cae8a74699228a0c013737d880be48",
+        "setname": "commando",
+        "bytes": 4679
+      }
+    },
+    "mra_official_pin": "7274a04840ba43ad529496b63bda9a18c491df68",
+    "mra_official_sha256": "0991950037b0fe7ea8ceb2d56c62d3e91c34e635d68503ae0f87bffa8762d158",
+    "historical_name_transform": "Commando (World) -> Commando; retained in source MRA before packaging",
+    "package_transform": "rbf jtcommnd -> jtcommnd_llapi10 only"
+  },
+  "status": "prepared_local_only",
+  "hardware_validation": "pending",
+  "new_build_timing": "pending"
+}
