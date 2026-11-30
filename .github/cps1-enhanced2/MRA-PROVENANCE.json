@@ -1,0 +1,40 @@
+{
+  "corrections": {
+    "cworld2j": {
+      "corrected_source_sha256": "aae59fcbb62a20f61c410b55d240e1e7c7f69aa8af25d2365ec4c976f5a733ae",
+      "file": "Adventure Quiz Capcom World 2 (Japan 920611).mra",
+      "header16_34_39": "ff1801",
+      "historical_buttons": "<buttons names=\"Button 1, Button 2, Button 3, Button 4,-,-,Start,Coin,Core credits,Test,Service\" default=\"A,B,X,Y,Start,Select,L2,R2,L3\" count=\"4\"/>",
+      "published_path": "_SNAC+LLAPI Enhanced/_Arcade/Adventure Quiz Capcom World 2 (Japan 920611).mra",
+      "published_sha256": "48e89e46337af8f354f1fe991fca90b5b7456f22acb5d7c0a7f527f9e91d965c",
+      "upstream_buttons": "<buttons names=\"button 1,button 2,-,-,-,-,Start,Coin,Core credits,Test,Service\" default=\"A,B,Start,Select,L2,R2,L3\" count=\"2\"/>",
+      "upstream_sha256": "9059c83df0cba828fc5caa8b658be68ee30e35c22ab1667a64134e7ec6ed5c8b"
+    },
+    "qtono2j": {
+      "corrected_source_sha256": "71f2be654997120f15d2592eb970fc74d139894c3594a25b10cb4ade5c9641b7",
+      "file": "Quiz Tonosama no Yabou 2 Zenkoku-ban (Japan 950123).mra",
+      "header16_34_39": "322601",
+      "historical_buttons": "<buttons names=\"Button 1, Button 2, Button 3, Button 4,-,-,Start,Coin,Core credits,Test,Service\" default=\"A,B,X,Y,Start,Select,L2,R2,L3\" count=\"4\"/>",
+      "published_path": "_SNAC+LLAPI Enhanced/_Arcade/Quiz Tonosama no Yabou 2 Zenkoku-ban (Japan 950123).mra",
+      "published_sha256": "9ce9469b794d50160d84922e7756621f4d5ce9449feba5eba74884ec1521bb7a",
+      "upstream_buttons": "<buttons names=\"button 1,button 2,-,-,-,-,Start,Coin,Core credits,Test,Service\" default=\"A,B,Start,Select,L2,R2,L3\" count=\"2\"/>",
+      "upstream_sha256": "e1aeb0daace471e24eff069385a3ec7adab64b847359268635f75ca1a7436046"
+    }
+  },
+  "historical_correction": {
+    "change": "Restore only the previously published four-answer buttons metadata; preserve all ROM/header bytes.",
+    "date": "2026-11-28",
+    "distribution_run": 46129257689,
+    "published_bytes_checked_at_main": "709e849d4e6e53e76ea01efba930b3c00ba83095",
+    "published_rbf": "jtcps1_llapi21",
+    "repository": "MiSTer-LLAPI/LLAPI_folder_MiSTer",
+    "source_commit": "139c850f7d171248b6c316c6b1319a00be07ef71"
+  },
+  "upstream": {
+    "commit": "c6f78d2ed5bc839a67175dc82e50271b48354be5",
+    "manifest": "UPSTREAM-MRA-SHA256SUMS",
+    "manifest_sha256": "7d8d89148c3979ec83faf42f097cfe1c8a745fd68d1509c75aed18fa863ab107",
+    "repository": "jotego/jtbin"
+  },
+  "version": 1
+}

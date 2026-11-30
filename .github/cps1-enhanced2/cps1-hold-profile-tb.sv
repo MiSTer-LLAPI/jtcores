@@ -88,11 +88,12 @@ module cps1_hold_profile_tb;
                 $fatal(1,"Native cadence: rates %d/%d ones %d/%d edges %d/%d",rate1,rate2,ones1,ones2,rises1,rises2);
         end
     endtask
-    reg [23:0] high_profiles[0:3];
+    reg [23:0] high_profiles[0:5];
     integer g,s,b,n,ones;
     initial begin
         high_profiles[0]=24'hff1a01;high_profiles[1]=24'h322308;
         high_profiles[2]=24'h321f09;high_profiles[3]=24'h322011;
+        high_profiles[4]=24'hff1801;high_profiles[5]=24'h322601;
         force dut.u_llapi.buttons1_sync=p1;
         force dut.u_llapi.buttons2_sync=p2;
         force dut.u_llapi.valid1_sync=present1;
@@ -101,7 +102,7 @@ module cps1_hold_profile_tb;
         force dut.u_llapi.saturn2_sync=saturn;
         force dut.llapi_type_changed=changed;
         settle;reset=0;change_mode(0);
-        for(g=0;g<4;g=g+1) begin
+        for(g=0;g<6;g=g+1) begin
             release_buttons;load_game(high_profiles[g]);
             if(!native_hold || !profile_valid) $fatal(1,"Native profile missing");
             for(s=0;s<2;s=s+1) begin
@@ -221,7 +222,7 @@ module cps1_hold_profile_tb;
             if(border!==0) $fatal(1,"Non-lightgun core activated border at bit %d",b);
 `endif
         end
-        $display("PASS: CPS1 native/spare Hold, all four native headers, P1/P2 six manual actions and Saturn mapping, B4 isolation, independent cadence/Off/release, saved settings/game changes, OSD/reset/reconnect/mode/SNAC passthrough, menu combo and Sinden");
+        $display("PASS: CPS1 native/spare Hold, all six native headers, P1/P2 six manual actions and Saturn mapping, B4 isolation, independent cadence/Off/release, saved settings/game changes, OSD/reset/reconnect/mode/SNAC passthrough, menu combo and Sinden");
         $finish;
     end
 endmodule

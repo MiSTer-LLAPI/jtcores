@@ -1,7 +1,7 @@
 setname,mra,actions,legend,header34,header39,sha256
 3wonders,Three Wonders (World 910520).mra,2,"Attack/Shot/P.Block,Jump/T.Shot/P.Block,-,-,-,-,Start,Coin,Core credits,Test,Service",1d,00,61ae2409281e693db9c6a128e7fb78cd0a91be60b1f8a2d1f3be85ed9d2aeecc
 captcomm,Captain Commando (World 911202).mra,2,"Attack,Jump,-,-,-,-,Start,Coin,Core credits,Test,Service",04,04,352ab3635872e8821797e8f4597e5cd8942bdcc98b8774a50bb025025dca6130
-cworld2j,Adventure Quiz Capcom World 2 (Japan 920611).mra,2,"button 1,button 2,-,-,-,-,Start,Coin,Core credits,Test,Service",18,01,9059c83df0cba828fc5caa8b658be68ee30e35c22ab1667a64134e7ec6ed5c8b
+cworld2j,Adventure Quiz Capcom World 2 (Japan 920611).mra,4,"Button 1, Button 2, Button 3, Button 4,-,-,Start,Coin,Core credits,Test,Service",18,01,aae59fcbb62a20f61c410b55d240e1e7c7f69aa8af25d2365ec4c976f5a733ae
 dynwar,"Dynasty Wars (USA, B-Board 89624B-x).mra",3,"Attack left,Attack right,Special,-,-,-,Start,Coin,Core credits,Test,Service",24,00,3b1bd9bdf2339329d317b38faa364632c47daa4ea7438aa51d084d73a20c4359
 forgottn,"Forgotten Worlds (World, newer).mra",3,"Shoot,Rotate left,Rotate right,-,-,-,Start,Coin,Core credits,Test,Service",0e,00,37886e3475a70d56ef09a196e3330752291954b8e66706117bdfcad67ddcd10b
 ghouls,Ghouls'n Ghosts (World).mra,2,"Attack,Jump,-,-,-,-,Start,Coin,Core credits,Test,Service",0a,00,48ced012e4ed7b181c16a038184d665ecd761fe73f9e68c0e01a4f0ee0ef02ba
@@ -18,7 +18,7 @@ pang3,Pang! 3 (Europe 950601).mra,1,"Shoot,-,-,-,-,-,Start,Coin,Core credits,Tes
 pnickj,Pnickies (Japan 940608).mra,2,"Rotate left,Rotate right,-,-,-,-,Start,Coin,Core credits,Test,Service",15,01,a54d3e3321e76008a2d2612e0eaa127047504a34d54d3b9bc49d441c6c8f9213
 pokonyan,Pokonyan! Balloon (Japan 940322).mra,2,"button 1,button 2,-,-,-,-,Start,Coin,Core credits,Test,Service",16,00,bab8885eaf573302a58279dcc78c55e4f0c1fa7e7017c962018d38399867570b
 qad,Quiz & Dragons Capcom Quiz Game (USA 920701).mra,4,"Button 1, Button 2, Button 3, Button 4,-,-,Start,Coin,Core credits,Test,Service",1a,01,755633304a039293f6abb71b783ea746299c55b75a2fedd2f2807031d0b77373
-qtono2j,Quiz Tonosama no Yabou 2 Zenkoku-ban (Japan 950123).mra,2,"button 1,button 2,-,-,-,-,Start,Coin,Core credits,Test,Service",26,01,e1aeb0daace471e24eff069385a3ec7adab64b847359268635f75ca1a7436046
+qtono2j,Quiz Tonosama no Yabou 2 Zenkoku-ban (Japan 950123).mra,4,"Button 1, Button 2, Button 3, Button 4,-,-,Start,Coin,Core credits,Test,Service",26,01,71f2be654997120f15d2592eb970fc74d139894c3594a25b10cb4ade5c9641b7
 sf2,Street Fighter II The World Warrior (World 910522).mra,6,"LP,MP,SP,LK,MK,HK,Start,Coin,Core credits,Test,Service",23,08,fcf13871bebfdc9a97c81337aedd7a183d848561c8df61d47d9a1d6b7cb41d2a
 sf2ce,Street Fighter II' Champion Edition (World 920513).mra,6,"LP,MP,SP,LK,MK,HK,Start,Coin,Core credits,Test,Service",1f,09,61a2a6464e2b080fe79ab6e14b29aa03c70279b387118105bfd7355495bfb696
 sf2cre,"Street Fighter II' Champion Re-Edit (Hack, v0.29.7).mra",6,"LP,MP,SP,LK,MK,HK,Start,Coin,Core credits,Test,Service",1f,09,276e4dfa80353568120e6b7cd06dbc6437f4ada2cc3ca7e392d8a1e86d95520d

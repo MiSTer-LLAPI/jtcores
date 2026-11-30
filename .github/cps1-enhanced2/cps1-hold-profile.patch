@@ -60,7 +60,7 @@ diff --git a/modules/jtframe/target/mister/hdl/jtframe_serial_arcade.sv b/module
      selectable_autofire af1(clk_sys,rst,vb_sync,held[0],manual1,inhibit,effective_autofire,autofire_toggle,!stable || (active_sys==0 && !llapi_connected[0]),fire1);
      selectable_autofire af2(clk_sys,rst,vb_sync,held[1],manual2,inhibit,effective_autofire,autofire_toggle,!stable || (active_sys==0 && !llapi_connected[1]),fire2);
  `endif
-@@ -458,19 +477,23 @@
+@@ -458,19 +477,25 @@
  `ifdef JTFRAME_CPS1_MULTIPLAYER_AUTOFIRE
 -// Select the control profile from the CPS1.5 ROM header.
 -// Select the control profile from the CPS1 ROM header.
@@ -81,13 +81,15 @@ diff --git a/modules/jtframe/target/mister/hdl/jtframe_serial_arcade.sv b/module
              24'h201302: begin player3 = 1; player4 = 0; end // mercs
              24'hff0b03: begin player3 = 1; player4 = 0; end // kod
 +            24'hff1a01: native_hold = 1; // QAD: four answer buttons
++            24'hff1801: native_hold = 1; // Capcom World 2: four answer buttons
++            24'h322601: native_hold = 1; // Quiz Tonosama 2: four answer buttons
 +            24'h322308: native_hold = 1; // SF2 World Warrior: six actions
 +            24'h321f09: native_hold = 1; // SF2 CE/CRE/HF/HFSCE: six actions
 +            24'h322011: native_hold = 1; // Street Fighter Zero: six actions
              default: ;
          endcase
      end
-@@ -483,23 +506,31 @@
+@@ -483,23 +508,31 @@
      input wire [26:0] ioctl_addr,
      input wire [7:0] ioctl_dout,
      output reg [2:0] profile = 3'b000,

@@ -15,7 +15,7 @@ module check_profiles;
         end
     endtask
     initial begin
-        check_game(24'hff1801,3'd0,1'b0,"cworld2j");
+        check_game(24'hff1801,3'd0,1'b1,"cworld2j");
         check_game(24'hff0404,3'd6,1'b0,"captcomm");
         check_game(24'h202400,3'd0,1'b0,"dynwar");
         check_game(24'h201e00,3'd0,1'b0,"ffight");
@@ -33,7 +33,7 @@ module check_profiles;
         check_game(24'h321501,3'd0,1'b0,"pnickj");
         check_game(24'h321600,3'd0,1'b0,"pokonyan");
         check_game(24'hff1a01,3'd0,1'b1,"qad");
-        check_game(24'h322601,3'd0,1'b0,"qtono2j");
+        check_game(24'h322601,3'd0,1'b1,"qtono2j");
         check_game(24'h322308,3'd0,1'b1,"sf2");
         check_game(24'h321f09,3'd0,1'b1,"sf2ce");
         check_game(24'h321f09,3'd0,1'b1,"sf2cre");
