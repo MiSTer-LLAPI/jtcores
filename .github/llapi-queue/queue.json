@@ -7,26 +7,6 @@
   "state_path": ".github/llapi-queue/state.json",
   "candidates": [
     {
-      "id": "cps1-multiplayer-llapi12",
-      "enabled": true,
-      "branch": "test-cps1-multiplayer-llapi12",
-      "sha": "664bebb524cb308188c30a7448278bec7d12d1af",
-      "workflow": "cps1-enhanced-2-1.yml",
-      "workflow_sha256": "5b4dad358f6e82ffd866a7e36fa44d44a8a83c0c111e723c2033c1f35f804366",
-      "candidate_artifact": "cps1-Enhanced-2.1",
-      "reports_artifact": "cps1-Enhanced-2.1-reports",
-      "mra_manifest": ".github/cps1-enhanced2/MRA-SHA256SUMS",
-      "mra_manifest_sha256": "7d8d89148c3979ec83faf42f097cfe1c8a745fd68d1509c75aed18fa863ab107",
-      "mra_count": 31,
-      "source_rbf": "jtcps1",
-      "packaged_rbf": "jtcps1_llapi21",
-      "required_steps": [
-        "Validate official MRAs and simulate six buttons",
-        "Compile CPS1 and accept positive timing margins only",
-        "Verify generated menu and package 30 new games"
-      ]
-    },
-    {
       "id": "altered-beast-llapi12",
       "enabled": true,
       "branch": "test-altbeast-llapi12",
@@ -44,6 +24,26 @@
         "Validate eight official MRAs and simulate controller policies",
         "Compile and require all five timing categories to pass",
         "Verify the generated menu and package the Altered Beast candidate"
+      ]
+    },
+    {
+      "id": "cps1-multiplayer-llapi12",
+      "enabled": false,
+      "branch": "test-cps1-multiplayer-llapi12",
+      "sha": "664bebb524cb308188c30a7448278bec7d12d1af",
+      "workflow": "cps1-enhanced-2-1.yml",
+      "workflow_sha256": "5b4dad358f6e82ffd866a7e36fa44d44a8a83c0c111e723c2033c1f35f804366",
+      "candidate_artifact": "cps1-Enhanced-2.1",
+      "reports_artifact": "cps1-Enhanced-2.1-reports",
+      "mra_manifest": ".github/cps1-enhanced2/MRA-SHA256SUMS",
+      "mra_manifest_sha256": "7d8d89148c3979ec83faf42f097cfe1c8a745fd68d1509c75aed18fa863ab107",
+      "mra_count": 31,
+      "source_rbf": "jtcps1",
+      "packaged_rbf": "jtcps1_llapi21",
+      "required_steps": [
+        "Validate official MRAs and simulate six buttons",
+        "Compile CPS1 and accept positive timing margins only",
+        "Verify generated menu and package 30 new games"
       ]
     }
   ]

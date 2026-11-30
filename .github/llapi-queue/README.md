@@ -4,14 +4,18 @@ This controller checks the reviewed queue at minutes **07 and 37 of every hour, 
 
 The files are intended for `MiSTer-LLAPI/jtcores`, default branch `master`. The queue implementation is based on master `8901deda0e7f0d4181d6473fc0789c488078e52d`. The controller, copies of two build workflow files and a narrow guard on the inherited full-build workflow are installed on master. The core patches, HDL, MRAs and simulation support stay on their respective candidate branches.
 
-## Initial reviewed queue
+## Current reviewed queue
 
 | Order | Candidate branch | Exact integration commit | Enabled |
 | --- | --- | --- | --- |
-| 1 | `test-cps1-multiplayer-llapi12` | `664bebb524cb308188c30a7448278bec7d12d1af` | Yes; remote head and full tree verified |
-| 2 | `test-altbeast-llapi12` | `d7efd5f29979f53c411a9d7983e761635ccf6ab8` | Yes; remote head and full tree verified |
+| 1 | `test-altbeast-llapi12` | `d7efd5f29979f53c411a9d7983e761635ccf6ab8` | Yes; remote head and full tree verified |
+| 2 | `test-cps1-multiplayer-llapi12` | `664bebb524cb308188c30a7448278bec7d12d1af` | No; blocked by confirmed LLAPI Hold/B4 interference in four/six-action profiles |
 
-Both entries now pin confirmed remote commits. The CPS1 complete tree (`7c929758efe508fa8a56553669cd1cd17087577b`) is identical to reviewed local commit `7b1aa57e3aeff7750a87cd7a0cae53380b07a2e7`; its only change from parent `41fc38cdcdab2ce5ce55cd7dec217dc883df8f3e` is the shared concurrency group. The Altered Beast complete tree (`b3d19b3f9e4c0f4999d10dfa21369e13d49cad8c`) is identical to reviewed local commit `bde9e7028e57fc04d4deebf1a7d90ef9b9102d40`, with exactly the reviewed 15 changed files over `acced8b322c1b0a67dcaeb1fbab35cbc39adb90b`.
+Both entries pin confirmed remote commits. A targeted regression on 29 November confirmed that the current CPS1 candidate, with Hold enabled, can pulse B1 while the user presses the manual B4 action in four/six-action games. CPS1 is disabled until that policy is corrected and verified; it must not be compiled or published as accepted. Altered Beast moves first because its fourth LLAPI action is intentionally dedicated to autofire, while Punch/Kick/Jump remain manual. This queue change does not relax any acceptance condition.
+
+The repository-wide Actions suspension has been cleared with explicit authorization. Manual dry-run [46325630430](https://github.com/MiSTer-LLAPI/jtcores/actions/runs/46325630430) succeeded against the prior order, before the CPS1 regression was confirmed. A new dry-run must inspect the current order before apply. The controller workflow was temporarily disabled while this correction was prepared.
+
+The CPS1 complete tree (`7c929758efe508fa8a56553669cd1cd17087577b`) is identical to reviewed local commit `7b1aa57e3aeff7750a87cd7a0cae53380b07a2e7`; its only change from parent `41fc38cdcdab2ce5ce55cd7dec217dc883df8f3e` is the shared concurrency group. The Altered Beast complete tree (`b3d19b3f9e4c0f4999d10dfa21369e13d49cad8c`) is identical to reviewed local commit `bde9e7028e57fc04d4deebf1a7d90ef9b9102d40`, with exactly the reviewed 15 changed files over `acced8b322c1b0a67dcaeb1fbab35cbc39adb90b`.
 
 Uploading the same files through GitHub's browser UI creates different commit identities. After each upload, confirm that the remote tree or every candidate file matches the reviewed source, then update the corresponding `sha` in `queue.json` to the exact remote branch head and record that installed SHA in this table. Retain the workflow and MRA-manifest hashes only if their bytes still match. Keep Actions paused until the installed queue pins those confirmed remote commits. The controller deliberately refuses a branch whose head differs from its configured SHA.
 
@@ -24,7 +28,7 @@ The configuration pins the workflow file hash, official MRA manifest hash, expec
 3. Allow this workflow's `GITHUB_TOKEN` the declared `actions: write` and `contents: write` permissions. It uses the token supplied by GitHub; no PAT or secret is committed. Repository rules must allow creation and updates of `llapi-queue-state` for the durable decision ledger. If a ledger update is refused, no new build is dispatched.
 4. Both reviewed candidate branches have already been published and their complete remote trees verified, as listed above. Check for an exact commit's existing run before any manual candidate dispatch. The controller adopts push-triggered runs and will not duplicate them.
 5. Once installation is complete and Actions is enabled, run the controller manually with `dry_run: true` to inspect the queue. Scheduled ticks use apply mode automatically. A manual controller run with `dry_run: false` also applies one tick. Run the controller on master; run candidate workflows only on their listed test branches.
-6. Both entries are enabled in queue order: CPS1 first, then Altered Beast after CPS1 reaches `ready_for_publication`. An active or failed CPS1 run prevents automatic progression. Avoid starting Altered Beast separately while the first candidate is still pending; the controller manages this sequence and the common Quartus slot.
+6. Only Altered Beast is currently enabled. CPS1 remains disabled pending the confirmed Hold/B4 regression fix and a review of the corrected commit. When a corrected CPS1 candidate is enabled, keep it after Altered Beast and let the controller verify the first result before advancing. Avoid dispatching either candidate separately; the controller manages the sequence and common Quartus slot.
 
 The two candidate workflows share `concurrency.group: jotego-llapi-quartus`, with cancellation disabled. The controller has its own concurrency group so it can inspect an active build. The controller checks all other active runs in this repository immediately before a dispatch. Older workflows do not yet use the common Quartus group: an operator must coordinate any legacy job started outside this controller. GitHub concurrency also allows only one pending run per group, so avoid pushing several additional candidate builds at once.
 
