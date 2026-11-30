@@ -1,4 +1,4 @@
-name: CPS1 Enhanced 2.1 LLAPI 1.2
+name: CPS1 Enhanced 2.1 LLAPI 1.2 - seeds 4-6
 on:
   workflow_dispatch:
 permissions:
@@ -8,7 +8,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   candidate:
-    if: github.repository == 'MiSTer-LLAPI/jtcores' && github.ref == 'refs/heads/test-cps1-quiz-controls-llapi12'
+    if: github.repository == 'MiSTer-LLAPI/jtcores' && github.ref == 'refs/heads/test-cps1-quiz-controls-seeds456'
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
