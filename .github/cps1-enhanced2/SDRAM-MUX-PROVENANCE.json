@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "source_base": "6c1a5c93eef9a1d153346db3cbc917d13d5ee846",
+  "official_source": {
+    "repository": "jotego/jtcores",
+    "commit": "301596e73170828dec95162f8f03994c2ca52ec5"
+  },
+  "patch": {
+    "file": "sdram64-priority-mux.patch",
+    "sha256": "278e6e55b9414345372f8bbc068cfc43a0b5f0e18d34111309f18bffe4b87b30"
+  },
+  "changed_path": "modules/jtframe/hdl/sdram/jtframe_sdram64.v",
+  "baseline_sha256": {
+    "modules/jtframe/hdl/sdram/jtframe_sdram64.v": "c7a15f1a539b89cb391c961b086cbeeba8ee907176d48fc279ba05b330b6a0ce",
+    "modules/jtframe/hdl/sdram/jtframe_sdram64_bank.v": "c189f157d4bdbfc62b22f36daf899cde0a592b308c0e44631edd1ced6f81a69e",
+    "modules/jtframe/hdl/sdram/jtframe_sdram64_init.v": "6693f3c287527f5e78195a2156a0786859ce057dedff79f3baffdc703859e6c6",
+    "modules/jtframe/hdl/sdram/jtframe_sdram64_latch.v": "9ee95da3a4431d9938086f26fda6205b73019276153d03d3cbf55dda90fe91cb",
+    "modules/jtframe/hdl/sdram/jtframe_sdram64_rfsh.v": "7e8282975706aa8fb81d7e60aee44e81863beed35abd36fbc5b81f398ddcd729"
+  },
+  "candidate_sha256": {
+    "modules/jtframe/hdl/sdram/jtframe_sdram64.v": "b0d0ce2b2d4946fd6c7e8b8061d1ea3570fe5075649db72ee37c0205182fa1f2",
+    "modules/jtframe/hdl/sdram/jtframe_sdram64_bank.v": "c189f157d4bdbfc62b22f36daf899cde0a592b308c0e44631edd1ced6f81a69e",
+    "modules/jtframe/hdl/sdram/jtframe_sdram64_init.v": "6693f3c287527f5e78195a2156a0786859ce057dedff79f3baffdc703859e6c6",
+    "modules/jtframe/hdl/sdram/jtframe_sdram64_latch.v": "9ee95da3a4431d9938086f26fda6205b73019276153d03d3cbf55dda90fe91cb",
+    "modules/jtframe/hdl/sdram/jtframe_sdram64_rfsh.v": "7e8282975706aa8fb81d7e60aee44e81863beed35abd36fbc5b81f398ddcd729"
+  },
+  "test_sha256": {
+    "sdram64-mux-outputs-tb.sv": "737cf3885ce505ba87445aaea283b5cdac003894df4bdad299ea833e249eeb69",
+    "sdram64-controller-differential-tb.sv": "f14518851fa030b26e7838ddeab4f734fe671de0bbdf18335ea5c8e4d48cc517"
+  },
+  "upstream_test_inputs_sha256": {
+    "modules/jtframe/ver/sdram/sdram64_rfsh_prog/test.v": "12e35343b0cb72337b857ef1762464e5c70fe814563753d0e3ed8304d975cb0e",
+    "modules/jtframe/ver/sdram/sdram_bank64/rw_test/test.v": "7fb6f24120ade91d56fc727831b2f2e10003180d8e1610098f6124cb6c02f4aa",
+    "modules/jtframe/ver/sdram/sdram_bank64/prog_test/test.v": "c8d333836c6e1ab8d9c2b37e364b01016ccaf9ef6a40f7a8e4cb68b4c0d62e5b",
+    "modules/jtframe/hdl/ver/mt48lc16m16a2.v": "d5a3a058550f22383da382ced23a16409360b8f213c5a89081ce18cc34b99b19",
+    "modules/jtframe/hdl/sdram/jtframe_dwnld.v": "5125b9caba38306edc0a0f951997541dbe57004546fa3e1efe699d94afbd0c5f",
+    "modules/jtframe/ver/inc/test_tasks.vh": "c84c0c67d39ca357639547e1602df12e4b13d4e4b728ccb403193939f0125502",
+    "modules/jtframe/ver/inc/video_tasks.vh": "d9e7108692f4dd015b3424df0df0a84e2e30bc740aed11b68877318e4829e7b5"
+  },
+  "prototype_handoff_sha256": "d25aa9834aa076972ff75d5d65b6e48dad39b322cb67f35a2da8f79d7cb5a363",
+  "prototype_review_sha256": "eab09a2d4533825f46c009bfb9c61b0747b7e4133946a79ea3a26893615f4fb3",
+  "scope": {
+    "only_changed_effective_file": "modules/jtframe/hdl/sdram/jtframe_sdram64.v",
+    "option1_included": false,
+    "general_four_state_equivalence": false,
+    "physical_timing_improvement_demonstrated": false,
+    "reviewed_seeds": [
+      4,
+      5,
+      6
+    ]
+  }
+}

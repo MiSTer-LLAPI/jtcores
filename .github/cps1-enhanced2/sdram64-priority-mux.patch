@@ -1,0 +1,44 @@
+diff --git a/modules/jtframe/hdl/sdram/jtframe_sdram64.v b/modules/jtframe/hdl/sdram/jtframe_sdram64.v
+index 7b8211b..4378687 100644
+--- a/modules/jtframe/hdl/sdram/jtframe_sdram64.v
++++ b/modules/jtframe/hdl/sdram/jtframe_sdram64.v
+@@ -148,14 +148,25 @@ assign all_act     = |post_act;
+ assign all_dqm     = |dqm_busy;
+ assign wr_cycle    = |wr_busy;
+ 
++// Explicit priority masks; bank 0 is the fallback even when bg[0] is low.
++wire [6:0] source_select;
++wire bank_source = !init && !rfshing && !prog_en;
++assign source_select[6] = init;
++assign source_select[5] = !init && rfshing;
++assign source_select[4] = !init && !rfshing && prog_en;
++assign source_select[3] = bank_source && bg[3];
++assign source_select[2] = bank_source && !bg[3] && bg[2];
++assign source_select[1] = bank_source && !bg[3] && !bg[2] && bg[1];
++assign source_select[0] = bank_source && !bg[3] && !bg[2] && !bg[1];
++
+ assign {next_ba, next_cmd, next_a } =
+-                        init ? { 2'd0, init_cmd, init_a } : (
+-                      rfshing? { 2'd0, rfsh_cmd, rfsh_a } : (
+-                      prog_en? { prog_ba, pre_cmd, pre_a} : (
+-                       bg[3] ? { 2'd3, bx3_cmd, bx3_a } : (
+-                       bg[2] ? { 2'd2, bx2_cmd, bx2_a } : (
+-                       bg[1] ? { 2'd1, bx1_cmd, bx1_a } :
+-                               { 2'd0, bx0_cmd, bx0_a } )))));
++    ( (({19{source_select[6]}} & {2'd0, init_cmd, init_a}) |
++       ({19{source_select[5]}} & {2'd0, rfsh_cmd, rfsh_a})) |
++      (({19{source_select[4]}} & {prog_ba, pre_cmd, pre_a}) |
++       ({19{source_select[3]}} & {2'd3, bx3_cmd, bx3_a})) ) |
++    ( (({19{source_select[2]}} & {2'd2, bx2_cmd, bx2_a}) |
++       ({19{source_select[1]}} & {2'd1, bx1_cmd, bx1_a})) |
++       ({19{source_select[0]}} & {2'd0, bx0_cmd, bx0_a}) );
+ 
+ assign prio     = prio_lfsr[1:0];
+ assign mask_mux = prog_en ? prog_dsn :
+@@ -628,4 +639,4 @@ always @(posedge clk) begin
+ end
+ `endif
+ 
+-endmodule
+\ No newline at end of file
++endmodule
