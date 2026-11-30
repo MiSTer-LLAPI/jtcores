@@ -92,6 +92,27 @@
         5,
         6
       ]
+    },
+    {
+      "id": "cal50-llapi12",
+      "enabled": true,
+      "branch": "test-cal50-llapi12",
+      "sha": "dba3fcc6228edc597bf7e0720bbf2355428bfafc",
+      "workflow": "cal50-enhanced-2-1.yml",
+      "workflow_sha256": "999170f9a41a7c57917b751497fe19ee1f5856c4ed94d5a62013435c6dae12db",
+      "candidate_artifact": "Caliber-50-Enhanced-2.1-LLAPI-1.2",
+      "reports_artifact": "Caliber-50-Enhanced-2.1-LLAPI-1.2-reports",
+      "mra_manifest": ".github/cal50-enhanced2/MRA-SHA256SUMS",
+      "mra_manifest_sha256": "54437b028ed1858ed3c598eac542d444d40876c997b4e3d3a8d726007fedee3a",
+      "mra_count": 1,
+      "source_rbf": "jtcal50",
+      "packaged_rbf": "jtcal50_llapi20",
+      "required_steps": [
+        "Restore the accepted source and apply the reviewed LLAPI 1.2 changes",
+        "Validate preserved MRA and simulate Caliber 50 rotary controls and LLAPI 1.2",
+        "Compile Caliber 50 and require all five timing categories to pass",
+        "Verify generated menu and package the preserved Caliber 50 launcher"
+      ]
     }
   ]
 }
