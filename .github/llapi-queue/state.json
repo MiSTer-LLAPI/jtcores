@@ -1,0 +1,11 @@
+{
+  "candidates": {
+    "altered-beast-llapi12:d7efd5f29979f53c411a9d7983e761635ccf6ab8": {
+      "at": "2026-11-30T00:04:08.156931+00:00",
+      "review_sha256": "0edd50a2e0e3ea9857318eadac9efcc4cdbe3037109e9983e949c6a402508cd7",
+      "sha": "d7efd5f29979f53c411a9d7983e761635ccf6ab8",
+      "status": "dispatch_pending"
+    }
+  },
+  "version": 1
+}
