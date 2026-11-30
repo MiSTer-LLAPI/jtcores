@@ -113,6 +113,27 @@
         "Compile Caliber 50 and require all five timing categories to pass",
         "Verify generated menu and package the preserved Caliber 50 launcher"
       ]
+    },
+    {
+      "id": "commando-llapi12",
+      "enabled": true,
+      "branch": "test-commando-llapi12",
+      "sha": "48bdd87f59de4ded4eeb0a4540ba4fd3d3552bc0",
+      "workflow": "commando-enhanced-2-1.yml",
+      "workflow_sha256": "f6a1cbdad32ca86cd9ff4b5a9b86c65ff3b2d4bef42f69ada475ac9b9214e9e0",
+      "candidate_artifact": "Commando-Enhanced-2.1-LLAPI-1.2",
+      "reports_artifact": "Commando-Enhanced-2.1-LLAPI-1.2-reports",
+      "mra_manifest": ".github/commando-enhanced2/MRA-SHA256SUMS",
+      "mra_manifest_sha256": "c996ddbce4cbf0ef2c9e295f8d0fb0ce673588dead9c9e56f775b1d8225e4092",
+      "mra_count": 1,
+      "source_rbf": "jtcommnd",
+      "packaged_rbf": "jtcommnd_llapi10",
+      "required_steps": [
+        "Restore the accepted source and apply the reviewed LLAPI 1.2 changes",
+        "Validate preserved MRA and simulate Commando controls and LLAPI 1.2",
+        "Compile Commando and require all five timing categories to pass",
+        "Verify generated menu and package the preserved Commando launcher"
+      ]
     }
   ]
 }
