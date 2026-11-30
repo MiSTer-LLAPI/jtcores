@@ -1,7 +1,7 @@
 name: LLAPI reviewed build queue
 on:
   schedule:
-    - cron: '7,37 * * * *'
+    - cron: '23,53 * * * *'
   workflow_dispatch:
     inputs:
       dry_run:

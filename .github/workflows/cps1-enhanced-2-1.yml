@@ -1,11 +1,6 @@
 name: CPS1 Enhanced 2.1 LLAPI 1.2
 on:
   workflow_dispatch:
-  push:
-    branches: [test-cps1-multiplayer-llapi12]
-    paths:
-      - '.github/workflows/cps1-enhanced-2-1.yml'
-      - '.github/cps1-enhanced2/**'
 permissions:
   contents: read
 concurrency:
@@ -13,6 +8,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   candidate:
+    if: github.repository == 'MiSTer-LLAPI/jtcores' && github.ref == 'refs/heads/test-cps1-quiz-controls-llapi12'
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
@@ -43,7 +39,7 @@ jobs:
           git apply "$support/cps1-hold-profile.patch"
           mkdir -p tests/llapi pilot-reports
           cp "$support/build-cps1.sh" "$support/check-cps1-timing.py" tests/llapi/
-      - name: Validate official MRAs and simulate six buttons
+      - name: Validate reviewed MRAs and simulate CPS1 controls
         run: |
           set -euo pipefail
           if ! command -v iverilog >/dev/null; then
@@ -52,6 +48,7 @@ jobs:
           fi
           support=.github/cps1-enhanced2
           hdl=jtcores/modules/jtframe/target/mister/hdl
+          python3 "$support/test-timing.py"
           python3 "$support/check.py" mras
           for bench in "check_profiles cps1-profile-check" "tmnt_extra_players_tb cps1-extra-players-tb"; do
             read -r top file <<< "$bench"
@@ -81,14 +78,15 @@ jobs:
             "$hdl/jtframe_llapi_arcade.sv" "$hdl/jtframe_snac_turbo.sv" \
             "$hdl/jtframe_llapi_protocol.sv" "$hdl/joydb15.v" "$hdl/jtframe_mister_status.v"
           vvp -N /tmp/cps1-hold
-      - name: Compile CPS1 and accept positive timing margins only
+          python3 "$support/run-quiz-test.py" jtcores /tmp/cps1-quiz
+      - name: Compile CPS1 and require all five timing categories to pass
         working-directory: jtcores
         run: |
           docker run --rm --network host --entrypoint /bin/bash -v "$PWD:/jtcores" -w /jtcores "$BUILD_IMAGE" -ec '
             quartus_sh --version | tee pilot-reports/quartus-version.txt
             grep -Eq "20\.1\.1.*Build 720.*Lite Edition" pilot-reports/quartus-version.txt
             bash tests/llapi/build-cps1.sh'
-      - name: Verify generated menu and package 30 new games
+      - name: Verify generated menu and package all 31 CPS1 games
         run: |
           set -euo pipefail
           support=.github/cps1-enhanced2
@@ -97,6 +95,7 @@ jobs:
             "$project/jtcps1.qsf" jtcores/modules/jtframe/target/mister/hdl/jtframe_mister.sv \
             --tb "$support/cps1-hold-profile-tb.sv" --top cps1_hold_profile_tb
           python3 "$support/check.py" menu "$project/cfgstr.hex"
+          python3 "$support/run-quiz-test.py" jtcores /tmp/cps1-quiz-generated --qsf "$project/jtcps1.qsf"
           python3 "$support/check.py" package jtcores install
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
