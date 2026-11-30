@@ -134,6 +134,27 @@
         "Compile Commando and require all five timing categories to pass",
         "Verify generated menu and package the preserved Commando launcher"
       ]
+    },
+    {
+      "id": "black-tiger-llapi12",
+      "enabled": true,
+      "branch": "test-black-tiger-llapi12",
+      "sha": "8c6b9ccff04f45b6ca52bafb6ea3da9f309d3095",
+      "workflow": "black-tiger-enhanced-2-1.yml",
+      "workflow_sha256": "e5927db137c408323ad63516efb670167ac1f7fba8c6fbfc2f97514ae5f27a1b",
+      "candidate_artifact": "Black Tiger-Enhanced-2.1-LLAPI-1.2",
+      "reports_artifact": "Black Tiger-Enhanced-2.1-LLAPI-1.2-reports",
+      "mra_manifest": ".github/black-tiger-enhanced2/MRA-SHA256SUMS",
+      "mra_manifest_sha256": "55fd55fc0e026dc7a8d417aaa497f8646e7eb69601d2d71c5e8e76e15e73cab1",
+      "mra_count": 1,
+      "source_rbf": "jtbtiger",
+      "packaged_rbf": "jtbtiger_llapi10",
+      "required_steps": [
+        "Restore the accepted source and apply the reviewed LLAPI 1.2 changes",
+        "Validate preserved MRA and simulate Black Tiger controls and LLAPI 1.2",
+        "Compile Black Tiger and require all five timing categories to pass",
+        "Verify generated menu and package the preserved Black Tiger launcher"
+      ]
     }
   ]
 }
