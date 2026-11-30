@@ -1,0 +1,82 @@
+name: Ajax Enhanced 2.1 LLAPI 1.2
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: jotego-llapi-quartus
+  cancel-in-progress: false
+jobs:
+  candidate:
+    if: github.repository == 'MiSTer-LLAPI/jtcores' && github.ref == 'refs/heads/test-ajax-llapi12'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      BUILD_IMAGE: jotego/jtcore20@sha256:a0397645aeac483f90718c89e5fd491c4889db6e4202bcba7f7f7770e14beb6b
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/ajax-enhanced2
+      - name: Check out the approved Ajax historical base
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: jotego/jtcores
+          ref: 660989b25f735814224dc3535db931041861f568
+          path: jtcores
+          persist-credentials: false
+      - name: Restore the accepted source and apply the reviewed LLAPI 1.2 changes
+        working-directory: jtcores
+        run: |
+          set -euo pipefail
+          python3 - <<'PYSUBMODULES'
+          import subprocess
+          # These are the actual public gitlinks selected by Ajax's accepted
+          # historical workflow. jt007232 is already vendored at this baseline.
+          allowed={'fx68k','jt51','jt12','jt6295','jt5205','jt7759','jt8255','jtdsp16','jtopl','jtkcpu'}
+          rows=subprocess.check_output(['git','ls-files','--stage','modules'],text=True).splitlines()
+          paths=[row.split('\t',1)[1] for row in rows
+                 if row.startswith('160000 ') and row.split('\t',1)[1].rsplit('/',1)[-1] in allowed]
+          if paths:
+              subprocess.run(['git','submodule','update','--init','--recursive','--depth','1',*paths],check=True)
+          PYSUBMODULES
+          support="$GITHUB_WORKSPACE/.github/ajax-enhanced2"
+          python3 "$support/check.py" apply .
+          mkdir -p tests/llapi pilot-reports
+          cp "$support/build-ajax.sh" "$support/check-ajax-timing.py" tests/llapi/
+      - name: Validate preserved MRA and simulate Ajax controls and LLAPI 1.2
+        run: |
+          set -euo pipefail
+          if ! command -v iverilog >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y iverilog
+          fi
+          python3 .github/ajax-enhanced2/validate.py jtcores "$RUNNER_TEMP/ajax-preflight" \
+            2>&1 | tee jtcores/pilot-reports/ajax-preflight.log
+      - name: Compile Ajax and require all five timing categories to pass
+        working-directory: jtcores
+        run: |
+          docker run --rm --network host --entrypoint /bin/bash -v "$PWD:/jtcores" -w /jtcores "$BUILD_IMAGE" -ec '
+            quartus_sh --version | tee pilot-reports/quartus-version.txt
+            grep -Eq "20\.1\.1.*Build 720.*Lite Edition" pilot-reports/quartus-version.txt
+            bash tests/llapi/build-ajax.sh'
+      - name: Verify generated menu and package the preserved Ajax launcher
+        run: |
+          set -euo pipefail
+          support=.github/ajax-enhanced2
+          python3 "$support/validate.py" jtcores "$RUNNER_TEMP/ajax-post-build" \
+            --post-build --generated-project jtcores/cores/ajax/mister \
+            2>&1 | tee jtcores/pilot-reports/ajax-generated-menu.log
+          python3 "$support/check.py" package jtcores install \
+            2>&1 | tee jtcores/pilot-reports/ajax-package-check.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Ajax-Enhanced-2.1-LLAPI-1.2
+          path: install/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Ajax-Enhanced-2.1-LLAPI-1.2-reports
+          path: jtcores/pilot-reports/
+          if-no-files-found: warn
