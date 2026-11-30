@@ -1,0 +1,73 @@
+name: Caliber 50 Enhanced 2.1 LLAPI 1.2
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: jotego-llapi-quartus
+  cancel-in-progress: false
+jobs:
+  candidate:
+    if: github.repository == 'MiSTer-LLAPI/jtcores' && github.ref == 'refs/heads/test-cal50-llapi12'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      BUILD_IMAGE: jotego/jtcore20@sha256:a0397645aeac483f90718c89e5fd491c4889db6e4202bcba7f7f7770e14beb6b
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/cal50-enhanced2
+      - name: Check out the approved Caliber 50 upstream base
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: jotego/jtcores
+          ref: ea0ef4e973a0010cc697090196251c4962846814
+          path: jtcores
+          persist-credentials: false
+      - name: Restore the accepted source and apply the reviewed LLAPI 1.2 changes
+        working-directory: jtcores
+        run: |
+          set -euo pipefail
+          git config submodule.modules/jt680x/crasm.url https://github.com/colinbourassa/crasm.git
+          git submodule update --init --recursive --depth 1 modules/fx68k modules/jt680x/crasm
+          support="$GITHUB_WORKSPACE/.github/cal50-enhanced2"
+          python3 "$support/check.py" apply .
+          mkdir -p tests/llapi pilot-reports
+          cp "$support/build-cal50.sh" "$support/check-cal50-timing.py" tests/llapi/
+      - name: Validate preserved MRA and simulate Caliber 50 rotary controls and LLAPI 1.2
+        run: |
+          set -euo pipefail
+          if ! command -v iverilog >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y iverilog
+          fi
+          python3 .github/cal50-enhanced2/validate.py jtcores "$RUNNER_TEMP/cal50-preflight" \
+            2>&1 | tee jtcores/pilot-reports/cal50-preflight.log
+      - name: Compile Caliber 50 and require all five timing categories to pass
+        working-directory: jtcores
+        run: |
+          docker run --rm --network host --entrypoint /bin/bash -v "$PWD:/jtcores" -w /jtcores "$BUILD_IMAGE" -ec '
+            quartus_sh --version | tee pilot-reports/quartus-version.txt
+            grep -Eq "20\.1\.1.*Build 720.*Lite Edition" pilot-reports/quartus-version.txt
+            bash tests/llapi/build-cal50.sh'
+      - name: Verify generated menu and package the preserved Caliber 50 launcher
+        run: |
+          set -euo pipefail
+          support=.github/cal50-enhanced2
+          python3 "$support/validate.py" jtcores "$RUNNER_TEMP/cal50-post-build" \
+            --post-build --generated-project jtcores/cores/cal50/mister \
+            2>&1 | tee jtcores/pilot-reports/cal50-generated-menu.log
+          python3 "$support/check.py" package jtcores install \
+            2>&1 | tee jtcores/pilot-reports/cal50-package-check.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Caliber-50-Enhanced-2.1-LLAPI-1.2
+          path: install/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Caliber-50-Enhanced-2.1-LLAPI-1.2-reports
+          path: jtcores/pilot-reports/
+          if-no-files-found: warn
