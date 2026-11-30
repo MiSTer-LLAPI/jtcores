@@ -66,6 +66,27 @@
         "Compile 1944 and require all five timing categories to pass",
         "Verify the generated menu and package the preserved 1944 launcher"
       ]
+    },
+    {
+      "id": "pktgal-llapi12",
+      "enabled": true,
+      "branch": "test-pktgal-llapi12",
+      "sha": "793e8cc46060cfcc6aaa63f494be35c6e2aaaaf6",
+      "workflow": "pktgal-enhanced-2-1.yml",
+      "workflow_sha256": "c45d640bc3012c44081d8f499a81011f6f763f2cae4d9532f376941efd70770d",
+      "candidate_artifact": "Pocket-Gal-Enhanced-2.1-LLAPI-1.2",
+      "reports_artifact": "Pocket-Gal-Enhanced-2.1-LLAPI-1.2-reports",
+      "mra_manifest": ".github/pktgal-enhanced2/MRA-SHA256SUMS",
+      "mra_manifest_sha256": "10549f164ace1d3ebcd5b9ed76e11ce6ee2e12803ec3ffd4843db8a53b79328c",
+      "mra_count": 7,
+      "source_rbf": "jtpktgal",
+      "packaged_rbf": "jtpktgal_llapi20",
+      "required_steps": [
+        "Restore the accepted source and apply the reviewed LLAPI 1.2 changes",
+        "Validate preserved MRAs and simulate Pocket Gal controls and LLAPI 1.2",
+        "Compile Pocket Gal and require all five timing categories to pass",
+        "Verify generated menu and package all seven Pocket Gal variants"
+      ]
     }
   ]
 }
