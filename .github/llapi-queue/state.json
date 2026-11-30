@@ -117,7 +117,7 @@
       "at": "2026-11-30T05:18:17.254511+00:00",
       "review_sha256": "51a77d6b7ebd702ce818bd27148f2fbd13972047591257625d37d8b2461b2a43",
       "sha": "e6d1b68bd5960f6dee9eb7ddc7aeb98b835c5101",
-      "status": "dispatch_pending"
+      "status": "dispatch_requested"
     },
     "pktgal-llapi12:793e8cc46060cfcc6aaa63f494be35c6e2aaaaf6": {
       "accepted_seed": 1,
