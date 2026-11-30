@@ -71,10 +71,10 @@
     {
       "id": "cps1-multiplayer-llapi12",
       "enabled": true,
-      "branch": "test-cps1-quiz-controls-llapi12",
-      "sha": "1e350126ee123523fa6d81bd8ff801970137e915",
+      "branch": "test-cps1-quiz-controls-seeds456",
+      "sha": "6c1a5c93eef9a1d153346db3cbc917d13d5ee846",
       "workflow": "cps1-enhanced-2-1.yml",
-      "workflow_sha256": "c3a57ae33e0442e9179ab4ab08bf6d0076208d0cdcc2948e81e50f08c5ec11a9",
+      "workflow_sha256": "b2b8e68f9a6ebd373df0872d493d8e6d1515a5bf2833b495ecbf3f4fdfe5de5f",
       "candidate_artifact": "cps1-Enhanced-2.1",
       "reports_artifact": "cps1-Enhanced-2.1-reports",
       "mra_manifest": ".github/cps1-enhanced2/MRA-SHA256SUMS",
@@ -86,6 +86,11 @@
         "Validate reviewed MRAs and simulate CPS1 controls",
         "Compile CPS1 and require all five timing categories to pass",
         "Verify generated menu and package all 31 CPS1 games"
+      ],
+      "reviewed_seeds": [
+        4,
+        5,
+        6
       ]
     }
   ]

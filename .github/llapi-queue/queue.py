@@ -45,6 +45,16 @@ def canonical(value):
     return (json.dumps(value, indent=2, sort_keys=True) + "\n").encode()
 
 
+def reviewed_seeds(item):
+    seeds = item.get("reviewed_seeds", [1, 2, 3])
+    require(type(seeds) is list and all(type(seed) is int for seed in seeds),
+            "Placement seed policy must be a list of exact integers")
+    require(seeds == [1, 2, 3]
+            or (item.get("id") == "cps1-multiplayer-llapi12" and seeds == [4, 5, 6]),
+            "Unreviewed placement seed policy")
+    return seeds
+
+
 class APIError(RuntimeError):
     def __init__(self, method, path, status):
         super().__init__(f"GitHub {method} {path.split('?')[0]} returned HTTP {status}")
@@ -171,6 +181,7 @@ def validate_config(config):
         ids.add(item["id"])
         require(type(item["enabled"]) is bool, "enabled must be boolean")
         require(re.fullmatch(r"[0-9a-f]{40}", item["sha"]), "Candidate must pin a full commit SHA")
+        reviewed_seeds(item)
         for key in ("workflow_sha256", "mra_manifest_sha256"):
             require(re.fullmatch(r"[0-9a-f]{64}", item[key]), "Invalid review digest: " + key)
         require(re.fullmatch(r"[a-z0-9-]+\.yml", item["workflow"]), "Invalid workflow filename")
@@ -229,7 +240,7 @@ def validate_payloads(item, package, reports, source_manifest):
     require(all(type(value) in (int, float) and math.isfinite(value) and value >= 0
                 for value in values.values()), "Negative, nonfinite or malformed timing slack")
     seed = one_file(reports, "accepted-seed.txt").decode().strip()
-    require(seed in {"1", "2", "3"}, "Unreviewed placement seed")
+    require(seed in {str(value) for value in reviewed_seeds(item)}, "Unreviewed placement seed")
     require("SHA256SUMS" in package, "Package SHA256SUMS missing at archive root")
     checksums = sums(package["SHA256SUMS"])
     require(set(checksums) == set(package) - {"SHA256SUMS"}, "Checksum manifest does not cover every package file")

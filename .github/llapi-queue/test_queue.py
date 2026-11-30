@@ -141,6 +141,46 @@ class ControllerTests(unittest.TestCase):
             q.GitHub("unused").request("POST", "/repos/MiSTer-LLAPI/jtcores/actions/workflows/x/dispatches", {})
 
 
+class SeedPolicyTests(unittest.TestCase):
+    def setUp(self):
+        self.config = json.loads(Path(__file__).with_name("queue.json").read_text())
+
+    def test_default_and_explicit_original_window_remain_valid_for_every_candidate(self):
+        for item in self.config["candidates"]:
+            with self.subTest(candidate=item["id"]):
+                original = {key: value for key, value in item.items() if key != "reviewed_seeds"}
+                self.assertEqual(q.reviewed_seeds(original), [1, 2, 3])
+                original["reviewed_seeds"] = [1, 2, 3]
+                self.assertEqual(q.reviewed_seeds(original), [1, 2, 3])
+
+    def test_continuation_window_is_only_for_explicit_cps1(self):
+        for item in self.config["candidates"]:
+            with self.subTest(candidate=item["id"]):
+                item["reviewed_seeds"] = [4, 5, 6]
+                if item["id"] == "cps1-multiplayer-llapi12":
+                    self.assertEqual(q.reviewed_seeds(item), [4, 5, 6])
+                else:
+                    with self.assertRaises(ValueError):
+                        q.reviewed_seeds(item)
+
+    def test_malformed_or_other_seed_plans_fail_config_validation(self):
+        cps1 = next(item for item in self.config["candidates"]
+                    if item["id"] == "cps1-multiplayer-llapi12")
+        bad = (None, "4,5,6", (1, 2, 3), [], [True, 2, 3], [4, 5, True],
+               [4.0, 5, 6], [1, 2], [4, 5, 5], [3, 2, 1], [1, 2, 3, 4, 5, 6], [7, 8, 9])
+        for value in bad:
+            with self.subTest(policy=value):
+                cps1["reviewed_seeds"] = value
+                with self.assertRaises(ValueError):
+                    q.validate_config(self.config)
+
+    def test_explicit_cps1_window_passes_config_validation(self):
+        cps1 = next(item for item in self.config["candidates"]
+                    if item["id"] == "cps1-multiplayer-llapi12")
+        cps1["reviewed_seeds"] = [4, 5, 6]
+        q.validate_config(self.config)
+
+
 class ArtifactTests(unittest.TestCase):
     def setUp(self):
         original = b"<misterrom><rbf>oldcore</rbf><setname>game</setname></misterrom>\n"
@@ -194,6 +234,25 @@ class ArtifactTests(unittest.TestCase):
     def test_unreviewed_seed_fails(self):
         self.reports["accepted-seed.txt"] = b"5\n"
         with self.assertRaisesRegex(ValueError, "Unreviewed"):
+            self.validate()
+
+    def test_cps1_artifact_must_match_its_explicit_seed_window(self):
+        self.item.update(id="cps1-multiplayer-llapi12", reviewed_seeds=[4, 5, 6])
+        for seed in (4, 5, 6):
+            self.reports["accepted-seed.txt"] = f"{seed}\n".encode()
+            self.assertEqual(self.validate()["accepted_seed"], seed)
+        for seed in (1, 2, 3, 7):
+            self.reports["accepted-seed.txt"] = f"{seed}\n".encode()
+            with self.assertRaisesRegex(ValueError, "Unreviewed"):
+                self.validate()
+
+    def test_extended_seed_window_keeps_negative_timing_blocked(self):
+        self.item.update(id="cps1-multiplayer-llapi12", reviewed_seeds=[4, 5, 6])
+        self.reports["accepted-seed.txt"] = b"5\n"
+        values = {name: 0.1 for name in q.CATEGORIES}
+        values["setup"] = -0.001
+        self.reports["timing-acceptance.json"] = q.canonical({"accepted": True, "worst_slack_ns": values})
+        with self.assertRaisesRegex(ValueError, "Negative"):
             self.validate()
 
     def test_zip_traversal_fails_without_extracting(self):
