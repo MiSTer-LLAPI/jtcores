@@ -155,6 +155,27 @@
         "Compile Black Tiger and require all five timing categories to pass",
         "Verify generated menu and package the preserved Black Tiger launcher"
       ]
+    },
+    {
+      "id": "biocom-llapi12",
+      "enabled": true,
+      "branch": "test-biocom-llapi12",
+      "sha": "87f14e86d8f4eefe310c20077238d6fd1c589c63",
+      "workflow": "biocom-enhanced-2-1.yml",
+      "workflow_sha256": "7b87ef23fb790cafd13940dfc5aff4455154f06004c01674723fd9cb5be182dc",
+      "candidate_artifact": "Bionic Commando-Enhanced-2.1-LLAPI-1.2",
+      "reports_artifact": "Bionic Commando-Enhanced-2.1-LLAPI-1.2-reports",
+      "mra_manifest": ".github/biocom-enhanced2/MRA-SHA256SUMS",
+      "mra_manifest_sha256": "651ae07b92194ae51eb1615199d5792a6974e2ea5b21d73eaaa6a0e1453e43fa",
+      "mra_count": 1,
+      "source_rbf": "jtbiocom",
+      "packaged_rbf": "jtbiocom_llapi10",
+      "required_steps": [
+        "Restore the accepted source and apply the reviewed LLAPI 1.2 changes",
+        "Validate preserved MRA and simulate Bionic Commando controls and LLAPI 1.2",
+        "Compile Bionic Commando and require all five timing categories to pass",
+        "Verify generated menu and package the preserved Bionic Commando launcher"
+      ]
     }
   ]
 }
