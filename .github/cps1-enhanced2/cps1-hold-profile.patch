@@ -1,0 +1,198 @@
+diff --git a/modules/jtframe/target/mister/hdl/jtframe_serial_arcade.sv b/modules/jtframe/target/mister/hdl/jtframe_serial_arcade.sv
+--- a/modules/jtframe/target/mister/hdl/jtframe_serial_arcade.sv
++++ b/modules/jtframe/target/mister/hdl/jtframe_serial_arcade.sv
+@@ -6,7 +6,7 @@
+ module jtframe_serial_arcade #(parameter BUTTONS=3)(
+     input clk_50,clk_sys,rst,vblank,osd_active,repoll_off,
+ `ifdef JTFRAME_CPS1_MULTIPLAYER_AUTOFIRE
+-    input second_action,
++    input second_action, native_hold, profile_valid,
+ `endif
+     input autofire_enable,autofire_toggle,
+ `ifdef JTFRAME_ENHANCED_CONTROLS
+@@ -173,25 +173,44 @@
+     (* async_reg="true" *) reg [1:0] db_af_meta=0,db_af_sys=0;
+     always @(posedge clk_sys) begin db_af_meta<=db_af;db_af_sys<=db_af_meta;end
+     // Two-button SNAC pads have no spare autofire control. Never consume manual fire.
+-    wire autofire_available=active_sys==0 || active_sys==2 || active_sys==3 || active_sys==4 || active_sys==1;
++    wire port_autofire=active_sys==0 || active_sys==2 || active_sys==3 || active_sys==4 || active_sys==1;
++`ifdef JTFRAME_CPS1_MULTIPLAYER_AUTOFIRE
++    // Four/six-action games consume B4. Only LLAPI repeats native B1 in these
++    // profiles; SNAC keeps its independent hold-action + Start x3 policy.
++    wire native_llapi_hold=native_hold && active_sys==0;
++    wire autofire_available=profile_valid && port_autofire && (!native_hold || active_sys==0);
++    wire profile_clear=!profile_valid;
++    wire [1:0] llapi_hold=native_llapi_hold ?
++        ({raw_joy2[4],raw_joy1[4]} & llapi_connected) : llapi_af;
++`else
++    wire native_llapi_hold=1'b0;
++    wire autofire_available=port_autofire;
++    wire profile_clear=1'b0;
++    wire [1:0] llapi_hold=llapi_af;
++`endif
+     wire effective_autofire=autofire_enable && autofire_available;
+     wire [1:0] held=stable && !inhibit ?
+-        (active_sys==0 ? llapi_af : (active_sys==4 || active_sys==2 || (active_sys==1 && !AF_TWO_BUTTONS)) ? snac_af_sys : active_sys==1 && AF_TWO_BUTTONS ? {1'b0,pad_sys[6]} : active_sys==3 ? db_af_sys : 2'b0) : 2'b0;
++        (active_sys==0 ? llapi_hold : (active_sys==4 || active_sys==2 || (active_sys==1 && !AF_TWO_BUTTONS)) ? snac_af_sys : active_sys==1 && AF_TWO_BUTTONS ? {1'b0,pad_sys[6]} : active_sys==3 ? db_af_sys : 2'b0) : 2'b0;
+     wire fire1,fire2;
+ `ifdef JTFRAME_CPS1_MULTIPLAYER_AUTOFIRE
+     wire use_b2 = second_action;
+ `else
+     wire use_b2 = 1'b0;
+ `endif
+-    wire manual1 = use_b2 ? raw_joy1[5] : raw_joy1[4];
+-    wire manual2 = use_b2 ? raw_joy2[5] : raw_joy2[4];
++    // Off and disconnected USB fallback remain manual. For a connected native
++    // Hold player, B1 is supplied only by the same frame-paced helper as P3/P4.
++    wire native1=native_llapi_hold && stable && llapi_connected[0];
++    wire native2=native_llapi_hold && stable && llapi_connected[1];
++    wire manual1 = native1 && effective_autofire ? 1'b0 : use_b2 ? raw_joy1[5] : raw_joy1[4];
+ `ifdef JTFRAME_ENHANCED_CONTROLS
+-    wire [1:0] clear_af={2{!stable}} | ({2{active_sys==0}} & (~llapi_connected | llapi_type_changed));
++    wire manual2 = native2 && autofire_enable2 && autofire_available ? 1'b0 : use_b2 ? raw_joy2[5] : raw_joy2[4];
++    wire [1:0] clear_af={2{!stable || profile_clear}} | ({2{active_sys==0}} & (~llapi_connected | llapi_type_changed));
+     enhanced_autofire af1(clk_sys,rst,vb_sync,held[0],manual1,inhibit,
+         effective_autofire,autofire_toggle,clear_af[0],autofire_rate1,fire1);
+     enhanced_autofire af2(clk_sys,rst,vb_sync,held[1],manual2,inhibit,
+         autofire_enable2 && autofire_available,autofire_toggle2,clear_af[1],autofire_rate2,fire2);
+ `else
++    wire manual2 = native2 && effective_autofire ? 1'b0 : use_b2 ? raw_joy2[5] : raw_joy2[4];
+     selectable_autofire af1(clk_sys,rst,vb_sync,held[0],manual1,inhibit,effective_autofire,autofire_toggle,!stable || (active_sys==0 && !llapi_connected[0]),fire1);
+     selectable_autofire af2(clk_sys,rst,vb_sync,held[1],manual2,inhibit,effective_autofire,autofire_toggle,!stable || (active_sys==0 && !llapi_connected[1]),fire2);
+ `endif
+@@ -458,19 +477,23 @@
+ `ifdef JTFRAME_CPS1_MULTIPLAYER_AUTOFIRE
+-// Select the control profile from the CPS1.5 ROM header.
+-// Select the control profile from the CPS1 ROM header.
++// Select player count and Hold policy from the official CPS1 ROM header.
+ module cps1_autofire_profile(
+     input wire [7:0] header16, header34, header39,
+-    output reg player3, player4, attack_b2
++    output reg player3, player4, attack_b2, native_hold
+ );
+     always @* begin
+         player3 = 0;
+         player4 = 0;
+         attack_b2 = 0;
++        native_hold = 0;
+         case ({header16, header34, header39})
+             24'hff0404: begin player3 = 1; player4 = 1; end // captcomm
+             24'hff0d02: begin player3 = 1; player4 = 0; end // knights
+             24'h201302: begin player3 = 1; player4 = 0; end // mercs
+             24'hff0b03: begin player3 = 1; player4 = 0; end // kod
++            24'hff1a01: native_hold = 1; // QAD: four answer buttons
++            24'h322308: native_hold = 1; // SF2 World Warrior: six actions
++            24'h321f09: native_hold = 1; // SF2 CE/CRE/HF/HFSCE: six actions
++            24'h322011: native_hold = 1; // Street Fighter Zero: six actions
+             default: ;
+         endcase
+     end
+@@ -483,23 +506,31 @@
+     input wire [26:0] ioctl_addr,
+     input wire [7:0] ioctl_dout,
+     output reg [2:0] profile = 3'b000,
+-    output reg single_player = 0
++    output reg single_player = 0,
++    output reg native_hold = 0,
++    output reg profile_valid = 0
+ );
+     reg [7:0] header16, header34;
+     reg [1:0] received = 2'b00;
+     reg pumpkin_header = 0;
+     wire [2:0] decoded;
++    wire decoded_native;
+     cps1_autofire_profile decode(header16, header34, ioctl_dout,
+-        decoded[2], decoded[1], decoded[0]);
++        decoded[2], decoded[1], decoded[0], decoded_native);
+     always @(posedge clk_rom) begin
+         if (!ioctl_rom) begin received <= 0; pumpkin_header <= 0; end
+         else if (ioctl_wr) begin
+             case (ioctl_addr)
+-                0: begin received <= 0; profile <= 0; single_player <= 0; pumpkin_header <= 0; end
++                0: begin
++                    received <= 0; profile <= 0; single_player <= 0; pumpkin_header <= 0;
++                    native_hold <= 0; profile_valid <= 0;
++                end
+                 16: begin header16 <= ioctl_dout; received[0] <= 1; end
+                 34: begin header34 <= ioctl_dout; received[1] <= 1; end
+                 39: begin
+                     profile <= (&received) ? decoded : 3'b000;
++                    native_hold <= (&received) && decoded_native;
++                    profile_valid <= &received;
+                     pumpkin_header <= (&received) && {header16,header34,ioctl_dout} == 24'h322000;
+                     received <= 0;
+                 end
+diff --git a/modules/jtframe/target/mister/hdl/jtframe_mister.sv b/modules/jtframe/target/mister/hdl/jtframe_mister.sv
+--- a/modules/jtframe/target/mister/hdl/jtframe_mister.sv
++++ b/modules/jtframe/target/mister/hdl/jtframe_mister.sv
+@@ -481,16 +481,23 @@
+ wire six_button_cab = 0, six_button_sys = 0;
+ `endif
+ `ifdef JTFRAME_CPS1_MULTIPLAYER_AUTOFIRE
+-wire single_player_rom;
++wire single_player_rom, cps1_native_rom, cps1_valid_rom;
+ reg single_player_meta = 0, single_player_sys = 0;
++(* async_reg="true" *) reg cps1_native_meta = 0, cps1_native_sys = 0;
++(* async_reg="true" *) reg cps1_valid_meta = 0, cps1_valid_sys = 0;
+ wire [2:0] cps1_profile_rom;
+ reg [2:0] cps1_profile_meta = 0, cps1_profile_sys = 0;
+-cps1_autofire_header u_cps1_header(clk_rom, ioctl_rom, ioctl_wr, ioctl_addr, ioctl_dout, cps1_profile_rom, single_player_rom);
++cps1_autofire_header u_cps1_header(clk_rom, ioctl_rom, ioctl_wr, ioctl_addr, ioctl_dout,
++    cps1_profile_rom, single_player_rom, cps1_native_rom, cps1_valid_rom);
+ always @(posedge clk_sys) begin
+     single_player_meta <= single_player_rom;
+     single_player_sys <= single_player_meta;
+     cps1_profile_meta <= cps1_profile_rom;
+     cps1_profile_sys <= cps1_profile_meta;
++    cps1_native_meta <= cps1_native_rom;
++    cps1_native_sys <= cps1_native_meta;
++    cps1_valid_meta <= cps1_valid_rom;
++    cps1_valid_sys <= cps1_valid_meta;
+ end
+ wire [15:0] cps1_pad3, cps1_pad4;
+ cps1_usb_autofire repeat_p3(clk_sys,rst,~LVBL,OSD_STATUS,cps1_profile_sys[0],
+@@ -548,7 +555,11 @@
+        status_menumask[8] = ~(db15_en | uart_en),
+ `endif
+ `ifdef JTFRAME_LLAPI_AUTOFIRE_OPTIONS
+-       status_menumask[7] = status[63:61]>=5 || six_button_cab,
++       status_menumask[7] = status[63:61]>=5 || six_button_cab
++`ifdef JTFRAME_CPS1_MULTIPLAYER_AUTOFIRE
++           || !cps1_valid_rom || (cps1_native_rom && status[63:61]!=0)
++`endif
++           ,
+ `elsif JTFRAME_CRT480I
+        status_menumask[7] = ~crt_on,
+ `else
+@@ -633,6 +644,7 @@
+ jtframe_serial_arcade #(.BUTTONS(BUTTONS)) u_serial(
+ `ifdef JTFRAME_CPS1_MULTIPLAYER_AUTOFIRE
+     .second_action(cps1_profile_sys[0]),
++    .native_hold(cps1_native_sys),.profile_valid(cps1_valid_sys),
+ `endif
+     .clk_50(clk_llapi),.clk_sys(clk_sys),.rst(rst),.vblank(~LVBL),
+     .repoll_off(status[24]),.mode(status[63:61]),.db15_drive(db15_en),
+diff --git a/modules/jtframe/target/mister/cfgstr b/modules/jtframe/target/mister/cfgstr
+--- a/modules/jtframe/target/mister/cfgstr
++++ b/modules/jtframe/target/mister/cfgstr
+@@ -72,6 +72,9 @@
+ HEP2O[83],P4 Autofire,Off,Hold;
+ HEP2O[85:84],P4 Speed,Normal,Slow,Fast;
+ P2-,Hold repeats the first action;
++P2-,LLAPI 1-3 actions: BTN4;
++P2-,LLAPI 4-6 actions: hold B1;
++P2-,P3/P4 USB: hold B1;
+ {{ else }}
+ P2-,Hold repeats the first action;
+ {{ end }}
+@@ -82,6 +85,10 @@
+ hCP3-,SNAC: Hold action + Start x3;
+ hCP3-,Repeat to turn turbo off;
+ HCP3-,SERIAL CONNECTION: LLAPI 2P;
++{{ if .JTFRAME_CPS1_MULTIPLAYER_AUTOFIRE }}
++HCP3-,HOLD 1-3 actions: BTN4;
++HCP3-,HOLD 4-6 actions: B1;
++{{ end }}
+ hCP3-,CONNECTION: SNAC PROTOCOL;
+ hCP3-,{{printf "\u0080\u0081\u0082\u0083\u0084\u0085\u0086\u0087\u0088\u0089\u008a\u008b\u008c\u008d\u008e\u008f\u0090\u0091\u0092\u0093\u0094\u0095\u0096\u0097\u0098\u0099\u009a\u009b\u009c\u009d\u009e\u009f"}};
+ HCP3-,P1: {{printf "\001\002\003\004\005\006\007\010\011\012\013\014\015\016\017"}};

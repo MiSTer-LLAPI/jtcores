@@ -41,6 +41,8 @@ def mras(dest=None):
         assert row["legend"].split(",", 1)[0] not in ("", "-"), path
         header = bytes.fromhex(root.findtext("rom[@index='0']/part"))
         assert len(header) == 64, path
+        native_headers = {bytes.fromhex(h) for h in ("ff1a01", "322308", "321f09", "322011")}
+        assert (bytes((header[16], header[34], header[39])) in native_headers) == (int(row["actions"]) >= 4), path
         assert header[34] == int(row["header34"], 16), path
         assert header[39] == int(row["header39"], 16), path
         assert b"jtbeta.zip" not in raw, path
@@ -62,6 +64,9 @@ def menu(path):
         b"HEP2O[83],P4 Autofire,Off,Hold", b"HEP2O[85:84],P4 Speed,Normal,Slow,Fast",
         b"P2,Autofire", b"D7P2O8,P1 Autofire,Off,Hold",
         b"HFD7P2ON,P2 Autofire,Off,Hold", b"HFD9P2ORS,P2 Speed,Normal,Slow,Fast", b"P2-,Hold repeats the first action",
+        b"P2-,LLAPI 1-3 actions: BTN4", b"P2-,LLAPI 4-6 actions: hold B1",
+        b"P2-,P3/P4 USB: hold B1",
+        b"HCP3-,HOLD 1-3 actions: BTN4", b"HCP3-,HOLD 4-6 actions: B1",
         b"P2-,SNAC: hold action + Start x3",
         b"OC,Show credits on pause,Off,On",
         b"HCP3-,Immediate Repoll: On", b"HCP3-,LLAPI Driver: 1.2",
