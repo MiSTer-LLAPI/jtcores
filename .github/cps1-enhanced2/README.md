@@ -110,20 +110,46 @@ controller validation remain separate.
 
 ## Build acceptance and installation
 
-The workflow name and artifact names are unchanged. It is now dispatch-only and
-guards the repository and `test-cps1-quiz-controls-llapi12` branch. The existing
+The workflow path, required step names and artifact names are unchanged. Its
+display name identifies seeds 4–6. It is dispatch-only and guards the repository
+and `test-cps1-quiz-controls-seeds456` branch. The existing
 `jotego-llapi-quartus` lock, cancellation policy, pinned source/container and
 180-minute timeout remain unchanged. Install the complete reviewed source tree,
 then the byte-identical default-branch workflow and exact queue entry; the
 controller requests one reviewed build. Intermediate UI uploads cannot trigger
 a partial CPS1 build.
 
-Seeds remain 1–3. Acceptance requires both a successful `jtcore` invocation and
+This reviewed continuation tries seeds **4, 5 and 6**, stopping at the first
+accepted result. Acceptance requires both a successful `jtcore` invocation and
 all five complete, finite, nonnegative timing categories. The parser retains the
 minimum of repeated category results and rejects malformed values, NaN, Inf and
 overflow. Only complete finite negative timing permits the next seed; source,
 compiler or missing-report errors stop the build. Nine directed parser cases
 exercise these decisions.
+
+The preceding [run 46340441218](https://github.com/MiSTer-LLAPI/jtcores/actions/runs/46340441218)
+compiled source `1e350126ee123523fa6d81bd8ff801970137e915` and rejected seeds
+1, 2 and 3 with setup margins of −0.606, −0.256 and −0.362 ns. The other four
+categories were positive in each attempt. All 90 reported worst setup paths
+(30 per seed) were in SDRAM64 arbitration/address logic, ending at `sdram_a` on
+the constrained 96 MHz clock. The retained older a6f seed-2 diagnostic already
+showed the same path family at −0.258 ns; its accepted seed-3 original STA was
+not retained, so an exact comparison with that accepted placement is unavailable.
+
+This continuation preserves every HDL patch, SDRAM module, constraint, MRA and
+toolchain setting from the rejected quizfix source. Only the reviewed placement
+window and its packaging check change. The previous seeds and failed receipt
+remain unchanged; no old result is renamed or reused. This follows the earlier
+CPS1.5 [source 8ab7591](https://github.com/MiSTer-LLAPI/jtcores/blob/8ab7591aeacdafed14043221fadb76643b864500/.github/cps15-enhanced2/build-cps15.sh),
+which explicitly tried 4, 5 and 6, and [run 46046927573](https://github.com/MiSTer-LLAPI/jtcores/actions/runs/46046927573),
+which accepted seed 5. Different placement may improve or worsen timing; success
+is not guaranteed and no timing requirement is relaxed.
+
+The exact new source/workflow SHA and `reviewed_seeds: [4, 5, 6]` must be reviewed
+in the CPS1 queue entry before its one new dispatch. The queue and publication
+helper keep seeds 1–3 as their default; only this explicitly reviewed CPS1 item
+may use 4–6. The existing `review_sha256` covers the complete candidate entry,
+including this seed policy. The failed source remains blocked and is not rerun.
 
 Each attempt retains its original STA as `seed-N/seed-N.sta.rpt` and its parsed
 diagnostic as `seed-N/timing-seed-N.json`. Old STA and compiler logs are removed

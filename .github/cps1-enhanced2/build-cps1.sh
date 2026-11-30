@@ -24,7 +24,7 @@ rm -f release/mister/jtcps1.rbf pilot-reports/accepted-seed.txt \
     pilot-reports/timing-acceptance.json pilot-reports/jtcps1.sta.rpt \
     pilot-reports/jtcps1.log pilot-reports/jtcps1.timing.rpt
 success=0
-for seed in 1 2 3; do
+for seed in 4 5 6; do
     attempt="pilot-reports/seed-$seed"
     mkdir -p "$attempt"
     rm -f pilot-reports/timing-acceptance.json

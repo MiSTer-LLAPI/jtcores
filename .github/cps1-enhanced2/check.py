@@ -140,7 +140,7 @@ def package(source, dest):
     values = timing["worst_slack_ns"]
     assert timing["accepted"] is True and set(values) == {"setup", "hold", "recovery", "removal", "minimum pulse width"}
     assert all(type(value) in (int, float) and math.isfinite(value) and value >= 0 for value in values.values())
-    assert (reports / "accepted-seed.txt").read_text().strip() in {"1", "2", "3"}
+    assert (reports / "accepted-seed.txt").read_text().strip() in {"4", "5", "6"}
     assert re.search(r"20\.1\.1.*Build 720.*Lite Edition", (reports / "quartus-version.txt").read_text())
     assert (reports / "jtcps1.sta.rpt").stat().st_size > 0
     assert (reports / "jtcps1.log").stat().st_size > 0
