@@ -45,6 +45,27 @@
         "Compile CPS1 and accept positive timing margins only",
         "Verify generated menu and package 30 new games"
       ]
+    },
+    {
+      "id": "1944-llapi12",
+      "enabled": true,
+      "branch": "test-1944-enhanced-2-1",
+      "sha": "af6d37fe9a315de6a35066efae824ef0e109585a",
+      "workflow": "1944-enhanced-2-1.yml",
+      "workflow_sha256": "d5a6b54e6e1a8a45f197968ba37427f77cd7c029a91de002a67ee062dd1cebb9",
+      "candidate_artifact": "1944-Enhanced-2.1-LLAPI-1.2",
+      "reports_artifact": "1944-Enhanced-2.1-LLAPI-1.2-reports",
+      "mra_manifest": ".github/1944-enhanced2/MRA-SHA256SUMS",
+      "mra_manifest_sha256": "c6da84d8c60e5239fb0ee1c333d87bbd7faa40e12e9b57293619d93cdd840043",
+      "mra_count": 1,
+      "source_rbf": "jt1944_llapi050",
+      "packaged_rbf": "jt1944_llapi050",
+      "required_steps": [
+        "Restore accepted LLAPI 1.2 and apply reviewed Enhanced 2.1 changes",
+        "Validate the preserved MRA and simulate 1944 controls and LLAPI commands",
+        "Compile 1944 and require all five timing categories to pass",
+        "Verify the generated menu and package the preserved 1944 launcher"
+      ]
     }
   ]
 }
