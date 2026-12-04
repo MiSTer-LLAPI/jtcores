@@ -126,7 +126,7 @@ def menu(path):
         b"P2-,SNAC: hold action + Start x3",
         b"OC,Show credits on pause,Off,On",
         b"HCP3-,Immediate Repoll: On", b"HCP3-,LLAPI Driver: 1.2",
-        b"-,Enhanced Core: 2.1",
+        b"-,Enhanced Core: 2.2",
         b"oTV,Serial port,LLAPI 2P,SATURN 1P,DB9 1P,DB15 2P,SNES 2P,PCE 1P,NES 2P",
     ):
         assert required in entries, required
