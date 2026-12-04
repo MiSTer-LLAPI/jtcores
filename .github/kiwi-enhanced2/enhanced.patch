@@ -23,10 +23,10 @@ index 2904191..39bee3f 100644
  [mist]
  NOCREDITS
 diff --git a/modules/jtframe/hdl/jtframe_board.v b/modules/jtframe/hdl/jtframe_board.v
-index da9430f..b9dc14d 100644
+index d96cac9..de4b725 100644
 --- a/modules/jtframe/hdl/jtframe_board.v
 +++ b/modules/jtframe/hdl/jtframe_board.v
-@@ -33,6 +33,11 @@ module jtframe_board #(parameter
+@@ -34,6 +34,11 @@ module jtframe_board #(parameter
      output       [ 1:0] black_frame,
      // LED
      input               osd_shown,
@@ -38,10 +38,10 @@ index da9430f..b9dc14d 100644
      output              led,
      // Audio
      input  signed [15:0] snd_lin,  snd_rin,
-@@ -194,6 +199,43 @@ wire [COLORW-1:0] crdts_r, crdts_g, crdts_b,
+@@ -195,6 +200,43 @@ wire [COLORW-1:0] crdts_r, crdts_g, crdts_b,
                    dbg_r, dbg_g, dbg_b,
                    cross_r,cross_g, cross_b;
- wire              crdts_lhbl, crdts_lvbl;
+ wire              crdts_lhbl, crdts_lvbl, crdts_hs, crdts_vs;
 +wire              LHBLs, LVBLs;
 +`ifdef JTFRAME_ENHANCED_CONTROLS
 +// Quick pause fade: four brightness steps over 30 frames, no pixel latency.
@@ -82,7 +82,7 @@ index da9430f..b9dc14d 100644
  
  wire [ 3:0] bax_rd, bax_wr, bax_ack;
  wire [15:0] bax_din;
-@@ -201,7 +243,7 @@ wire [ 1:0] bax_dsn;
+@@ -202,7 +244,7 @@ wire [ 1:0] bax_dsn;
  wire [ 3:0] bax_rdy, bax_dst;
  wire [SDRAMW-1:0] bax_addr;
  
@@ -91,7 +91,7 @@ index da9430f..b9dc14d 100644
  wire [ 1:0] hblack_frame, vblack_frame;
  reg  prog_en;
  
-@@ -284,7 +326,23 @@ jtframe_led u_led(
+@@ -285,7 +327,23 @@ jtframe_led u_led(
  reg  show_credits;
  `ifdef JTFRAME_CREDITS
      wire toggle = game_start!=4'hf;
@@ -115,7 +115,7 @@ index da9430f..b9dc14d 100644
      reg  fast_scroll;
  
      always @(posedge clk_sys) begin
-@@ -296,6 +354,11 @@ reg  show_credits;
+@@ -297,6 +355,11 @@ reg  show_credits;
          `ifdef JTFRAME_CREDITS_AON
              show_credits <= 1;
          `endif
@@ -127,7 +127,7 @@ index da9430f..b9dc14d 100644
      end
  
      jtframe_credits #(
-@@ -312,7 +375,7 @@ reg  show_credits;
+@@ -313,7 +376,7 @@ reg  show_credits;
          .VB         ( LVBLs          ),
          .HS         ( hs             ),
          .VS         ( vs             ),
@@ -136,7 +136,7 @@ index da9430f..b9dc14d 100644
          .rotate     ( locked ? 2'd0 : { rotate[1], vertical } ),
          .toggle     ( toggle        ),
          .fast_scroll( fast_scroll   ),
-@@ -332,7 +395,7 @@ reg  show_credits;
+@@ -333,7 +396,7 @@ reg  show_credits;
              .vram_we    ( 1'b0  ),
              .vram_ctrl  ( 3'b0  ),
              `ifdef JTFRAME_CREDITS_AON
@@ -145,16 +145,16 @@ index da9430f..b9dc14d 100644
              `else
                  .enable ( show_credits  ),
              `endif
-@@ -346,7 +409,7 @@ reg  show_credits;
+@@ -347,7 +410,7 @@ reg  show_credits;
          .rgb_out    ( {crdts_r, crdts_g, crdts_b } )
      );
  `else
 -    assign { crdts_r, crdts_g, crdts_b } = { game_r, game_g, game_b };
 +    assign { crdts_r, crdts_g, crdts_b } = { enhanced_r, enhanced_g, enhanced_b };
      assign { crdts_lhbl, crdts_lvbl    } = { LHBLs, LVBLs };
-     assign { base_hs,    base_vs       } = { hs,    vs   };
+     assign { crdts_hs,   crdts_vs      } = { hs,    vs   };
      initial show_credits=0;
-@@ -638,7 +701,11 @@ jtframe_dip #(.XOR_ROT(XOR_ROT)) u_dip(
+@@ -640,7 +703,11 @@ jtframe_dip #(.XOR_ROT(XOR_ROT)) u_dip(
      .status     ( status        ),
      .vertical   ( vertical      ),
      .dipflip_xor( dipflip_xor   ),
@@ -166,7 +166,7 @@ index da9430f..b9dc14d 100644
      .hdmi_arx   ( hdmi_arx      ),
      .hdmi_ary   ( hdmi_ary      ),
      .rotate     ( rotate        ),
-@@ -779,8 +846,14 @@ jtframe_crosshair #(.COLORW(COLORW)) u_crosshair(
+@@ -781,8 +848,14 @@ jtframe_crosshair #(.COLORW(COLORW)) u_crosshair(
  `endif
  
  // Audio
@@ -181,7 +181,7 @@ index da9430f..b9dc14d 100644
  
  `ifdef SIMULATION
      integer fsnd;
-@@ -875,3 +948,105 @@ jtframe_board_sdram #(
+@@ -878,3 +951,105 @@ jtframe_board_sdram #(
  );
  
  endmodule
@@ -360,10 +360,10 @@ index 0000000..696a474
 + if dump_cfgstr("\u0100",1024)==nil{t.Fatal("non-byte accepted")}
 +}
 diff --git a/modules/jtframe/target/mister/cfg/files.yaml b/modules/jtframe/target/mister/cfg/files.yaml
-index 5b8c323..beff145 100644
+index 3414ba8..1576a80 100644
 --- a/modules/jtframe/target/mister/cfg/files.yaml
 +++ b/modules/jtframe/target/mister/cfg/files.yaml
-@@ -14,6 +14,13 @@ jtframe/target/mister:
+@@ -15,6 +15,13 @@ jtframe/target/mister:
      - sys.qip
      - pll.qip
      - joydb15.v
@@ -378,7 +378,7 @@ index 5b8c323..beff145 100644
      get:
        - jtframe_mister_cartsave.v
 diff --git a/modules/jtframe/target/mister/cfgstr b/modules/jtframe/target/mister/cfgstr
-index f6ba6de..9a745ce 100644
+index d68c3d7..df2bb63 100644
 --- a/modules/jtframe/target/mister/cfgstr
 +++ b/modules/jtframe/target/mister/cfgstr
 @@ -11,8 +11,8 @@
@@ -401,10 +401,10 @@ index f6ba6de..9a745ce 100644
                             H6O9,Sinden Crosshair,Off,On;
                             H6o03,Lightgun Sensitivity,high,highest,lowest,low;{{ end }}
  P1oEF,Scale,Normal,V-Integer,Narrower HV-Integer,Wider HV-Integer;
-@@ -44,12 +44,69 @@ d5P1oAD,Crop Offset,0,2,4,8,10,12,-12,-10,-8,-6,-4,-2;
- {{ if .JTFRAME_OSD_VOL }}           O67,FX volume,high,highest,lowest,low; {{ end }}
+@@ -45,12 +45,69 @@ d5P1oAD,Crop Offset,0,2,4,8,10,12,-12,-10,-8,-6,-4,-2;
  {{ if .JTFRAME_OSD_TEST }}          OA,Service mode,Off,On; {{ end }}
  {{ if .JTFRAME_DIAL }}              o03,Sensitivity,high,highest,lowest,low;{{end}}
+ {{ if .JTFRAME_LEVER }}             oU,Gear button,Toggle,Hold;{{end}}
 +{{ if .JTFRAME_LLAPI }} oTV,Serial port,LLAPI 2P,SATURN 1P,DB9 1P,DB15 2P,SNES 2P{{ if .JTFRAME_SNAC_PCE_NES }},PCE 1P,NES 2P{{ end }};
 +{{ if .JTFRAME_ENHANCED_CONTROLS }}
 +P1OT,Pause dim,Off,On;
@@ -452,7 +452,7 @@ index f6ba6de..9a745ce 100644
 +{{ end }}
  R0,Reset;
 +{{ if .JTFRAME_ENHANCED_CONTROLS }}
-+-,Enhanced Core: 2.1;
++-,Enhanced Core: 2.2;
 +{{ if not .JTFRAME_LLAPI_HIDE_DIAGNOSTICS }}
 +HCP4,LLAPI DIAGNOSTICS;
 +P4-,LLAPI DRIVER: V1.2;
@@ -530,7 +530,7 @@ index f0b6ec9..a55d5b9 100644
  endmodule
 \ No newline at end of file
 diff --git a/modules/jtframe/target/mister/hdl/jtframe_emu.sv b/modules/jtframe/target/mister/hdl/jtframe_emu.sv
-index 627d7ab..175fe76 100644
+index b9a27d2..b8c4aa5 100644
 --- a/modules/jtframe/target/mister/hdl/jtframe_emu.sv
 +++ b/modules/jtframe/target/mister/hdl/jtframe_emu.sv
 @@ -215,7 +215,12 @@ assign HDMI_FREEZE   = 0;
@@ -547,7 +547,7 @@ index 627d7ab..175fe76 100644
  assign {SD_SCK, SD_MOSI, SD_CS} = 'Z;
  assign {UART_RTS, UART_TXD, UART_DTR} = 0;
  
-@@ -480,6 +485,10 @@ jtframe_mister #(
+@@ -486,6 +491,10 @@ jtframe_mister #(
      .VIDEO_HEIGHT   (`JTFRAME_HEIGHT )
  )
  u_frame(
@@ -1778,7 +1778,7 @@ index 0000000..6b8837e
 +    end
 +endmodule
 diff --git a/modules/jtframe/target/mister/hdl/jtframe_mister.sv b/modules/jtframe/target/mister/hdl/jtframe_mister.sv
-index ee89c1f..9138977 100644
+index 132ee8b..d419e2a 100644
 --- a/modules/jtframe/target/mister/hdl/jtframe_mister.sv
 +++ b/modules/jtframe/target/mister/hdl/jtframe_mister.sv
 @@ -11,6 +11,10 @@ module jtframe_mister #(parameter
@@ -1951,7 +1951,7 @@ index ee89c1f..9138977 100644
  `endif
  
  `ifdef JTFRAME_SHADOW
-@@ -718,13 +806,25 @@ end else begin: g_no_capture
+@@ -761,13 +849,25 @@ end else begin: g_no_capture
  end endgenerate
  
  hps_io #(
@@ -1977,7 +1977,7 @@ index ee89c1f..9138977 100644
  
      .buttons         ( buttons        ),
  `ifdef JTFRAME_CRT480I
-@@ -1011,6 +1111,11 @@ jtframe_board #(
+@@ -1054,6 +1154,11 @@ jtframe_board #(
      .SDRAMW                ( SDRAMW               ),
      .MISTER                ( 1                    )
  ) u_board(
@@ -1989,7 +1989,7 @@ index ee89c1f..9138977 100644
      .rst            ( rst             ),
      .rst_n          ( rst_n           ),
      .capture_pause  ( 1'b0            ),
-@@ -1059,8 +1164,13 @@ jtframe_board #(
+@@ -1103,8 +1208,13 @@ jtframe_board #(
      .joyana_r1      ( joyana_r1       ),
      .joyana_l2      ( joyana_l2       ),
      .joyana_r2      ( joyana_r2       ),
@@ -2003,7 +2003,7 @@ index ee89c1f..9138977 100644
      .game_joystick1 ( game_joystick1  ),
      .game_joystick2 ( game_joystick2  ),
      .game_joystick3 ( game_joystick3  ),
-@@ -1107,7 +1217,12 @@ jtframe_board #(
+@@ -1151,7 +1261,12 @@ jtframe_board #(
      .rotate         ( rotate          ),
      .rot_osdonly    (                 ),
      // LED

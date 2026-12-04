@@ -1,4 +1,4 @@
-"""Validate the six official Kiwi MRAs, generated menu and CI package."""
+"""Validate the seven official Kiwi MRAs, generated menu and CI package."""
 from pathlib import Path
 import hashlib
 import shutil
@@ -8,6 +8,7 @@ import xml.etree.ElementTree as ET
 SUPPORT = Path(__file__).resolve().parent
 STEM = "jtkiwi_llapi21"
 SETS = {
+    "plumppop": (1, "Jump,-,-", "A", "03 00"),
     "arknoid2": (1, "Shoot,-,-", "A", "03 03"),
     "chukatai": (2, "Fire,Magic Bomb,-", "A,B", "41 24"),
     "drtoppel": (2, "button 1,button 2,-", "A,B", "03 10"),
@@ -44,7 +45,7 @@ def mras(dest=None):
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(raw.replace(b"<rbf>jtkiwi</rbf>", f"<rbf>{STEM}</rbf>".encode()))
     assert found == set(SETS) and len(expected) == len(found)
-    print("Six official Kiwi MRAs, actions and board headers verified")
+    print("Seven official Kiwi MRAs, actions and board headers verified")
 
 
 def menu(path):
@@ -56,7 +57,7 @@ def menu(path):
         b"P2,Autofire", b"D7P2O8,P1 Autofire,Off,Hold",
         b"D7P2ON,P2 Autofire,Off,Hold", b"P2-,SNAC: hold button + Start x3",
         b"OC,Show credits on pause,Off,On", b"HCP3-,Immediate Repoll: On",
-        b"HCP3-,LLAPI Driver: 1.2", b"-,Enhanced Core: 2.1",
+        b"HCP3-,LLAPI Driver: 1.2", b"-,Enhanced Core: 2.2",
         b"oTV,Serial port,LLAPI 2P,SATURN 1P,DB9 1P,DB15 2P,SNES 2P,PCE 1P,NES 2P",
     ):
         assert required in entries, required
@@ -75,7 +76,7 @@ def package(source, dest):
     mras(dest / "_Arcade")
     sums = "".join(hashlib.sha256(f.read_bytes()).hexdigest() + "  " + f.relative_to(dest).as_posix() + "\n"
                    for f in sorted(dest.rglob("*")) if f.is_file())
-    assert len(sums.splitlines()) == 7
+    assert len(sums.splitlines()) == 8
     (dest / "SHA256SUMS").write_text(sums)
     print(sums)
 
