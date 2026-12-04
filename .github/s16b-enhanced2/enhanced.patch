@@ -434,7 +434,7 @@ index f6ba6de..48dc4dc 100644
 +{{ end }}
  R0,Reset;
 +{{ if .JTFRAME_ENHANCED_CONTROLS }}
-+-,Enhanced Core: 2.1;
++-,Enhanced Core: 2.2;
 +{{ if not .JTFRAME_LLAPI_HIDE_DIAGNOSTICS }}
 +HCP4,LLAPI DIAGNOSTICS;
 +P4-,LLAPI DRIVER: V1.0.0;
