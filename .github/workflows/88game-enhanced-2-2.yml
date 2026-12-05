@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = e379464c72b4d42536eb25f0c2051fa77fdf6a12
-          git submodule update --init --recursive --depth 1 modules/jt51 modules/jt7759
+          git submodule update --init --recursive --depth 1 modules/jt51 modules/jt7759 modules/jtkcpu
           support="$GITHUB_WORKSPACE/.github/88game-enhanced2"
           git apply --check "$support/enhanced.patch"
           git apply --whitespace=nowarn "$support/enhanced.patch"
