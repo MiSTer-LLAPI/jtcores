@@ -71,7 +71,7 @@ jobs:
             quartus_sh --version | tee pilot-reports/quartus-version.txt
             grep -Eq "20\.1\.1.*Build 720.*Lite Edition" pilot-reports/quartus-version.txt
             bash tests/llapi/build-riders.sh'
-      - name: Verify generated menu and package three new games
+      - name: Verify generated menu and package five verified games
         run: |
           set -euo pipefail
           support=.github/riders-enhanced2

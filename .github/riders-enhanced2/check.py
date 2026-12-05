@@ -84,7 +84,7 @@ if __name__ == "__main__":
         mras()
     elif len(sys.argv) == 3 and sys.argv[1] == "menu":
         menu(Path(sys.argv[2]))
-    elif len(sys.argv) == 6 and sys.argv[1] == "package":
+    elif len(sys.argv) == 4 and sys.argv[1] == "package":
         package(Path(sys.argv[2]), Path(sys.argv[3]))
     else:
         raise SystemExit("mode: mras | menu <cfgstr.hex> | package <source> <dest>")
