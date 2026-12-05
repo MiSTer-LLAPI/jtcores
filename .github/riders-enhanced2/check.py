@@ -8,6 +8,8 @@ import xml.etree.ElementTree as ET
 SUPPORT = Path(__file__).resolve().parent
 STEM = "jtriders_llapi21"
 SETS = {
+    "blswhstl": ("Shot,Bomb,-,-", 0x10),
+    "detatwin": ("Shot,Bomb,-,-", 0x10),
     "glfgreat": ("Stance,Shot,-,-", 0x08),
     "lgtnfght": ("button 1,button 2,-,-", 0x04),
     "tmnt2": ("Shoot,Jump,-,-", 0x02),
@@ -41,7 +43,7 @@ def mras(dest=None):
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(raw.replace(b"<rbf>jtriders</rbf>", f"<rbf>{STEM}</rbf>".encode()))
     assert found == set(SETS) and len(expected) == len(found)
-    print("Three official Riders MRAs, actions, ROM headers and hashes verified")
+    print("Five official Riders MRAs, actions, ROM headers and hashes verified")
 
 
 def menu(path):
@@ -55,7 +57,7 @@ def menu(path):
         b"P2-,SNAC: hold button + Start x3",
         b"OC,Show credits on pause,Off,On",
         b"HCP3-,Immediate Repoll: On", b"HCP3-,LLAPI Driver: 1.2",
-        b"-,Enhanced Core: 2.1",
+        b"-,Enhanced Core: 2.2",
         b"oTV,Serial port,LLAPI 2P,SATURN 1P,DB9 1P,DB15 2P,SNES 2P,PCE 1P,NES 2P",
     ):
         assert required in entries, required
@@ -72,7 +74,7 @@ def package(source, dest):
     mras(dest / "_Arcade")
     sums = "".join(hashlib.sha256(f.read_bytes()).hexdigest() + "  " + f.relative_to(dest).as_posix() + "\n"
                    for f in sorted(dest.rglob("*")) if f.is_file())
-    assert len(sums.splitlines()) == 4
+    assert len(sums.splitlines()) == 6
     (dest / "SHA256SUMS").write_text(sums)
     print(sums)
 
@@ -82,7 +84,7 @@ if __name__ == "__main__":
         mras()
     elif len(sys.argv) == 3 and sys.argv[1] == "menu":
         menu(Path(sys.argv[2]))
-    elif len(sys.argv) == 4 and sys.argv[1] == "package":
+    elif len(sys.argv) == 6 and sys.argv[1] == "package":
         package(Path(sys.argv[2]), Path(sys.argv[3]))
     else:
         raise SystemExit("mode: mras | menu <cfgstr.hex> | package <source> <dest>")

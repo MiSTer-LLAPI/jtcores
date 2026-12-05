@@ -1,7 +1,7 @@
-name: Riders Enhanced 2.1 LLAPI 1.2
+name: Riders Enhanced 2.2 LLAPI 1.2
 on:
   push:
-    branches: [test-riders-llapi12]
+    branches: [test-riders-enhanced-22]
     paths:
       - '.github/workflows/riders-enhanced-2-1.yml'
       - '.github/riders-enhanced2/**'
@@ -25,14 +25,14 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: jotego/jtcores
-          ref: 301596e73170828dec95162f8f03994c2ca52ec5
+          ref: e379464c72b4d42536eb25f0c2051fa77fdf6a12
           path: jtcores
           persist-credentials: false
       - name: Apply Enhanced source to official Riders core
         working-directory: jtcores
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 301596e73170828dec95162f8f03994c2ca52ec5
+          test "$(git rev-parse HEAD)" = e379464c72b4d42536eb25f0c2051fa77fdf6a12
           git submodule update --init --recursive --depth 1 modules/jt51 modules/jt12 modules/fx68k
           support="$GITHUB_WORKSPACE/.github/riders-enhanced2"
           git apply --check "$support/enhanced.patch"
@@ -82,12 +82,12 @@ jobs:
           python3 "$support/check.py" package jtcores install
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: riders-Enhanced-2.1
+          name: riders-Enhanced-2.2
           path: install/
           if-no-files-found: error
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: riders-Enhanced-2.1-reports
+          name: riders-Enhanced-2.2-reports
           path: jtcores/pilot-reports/
           if-no-files-found: warn
