@@ -18,6 +18,8 @@ export PATH=/tmp/llapi-tools:$JTFRAME/bin:/usr/local/go/bin:$PATH
 mkdir -p /tmp/llapi-tools "$JTUTIL" "$JTBIN" pilot-reports
 # Set only build variables; do not source scripts that override CODEX_HOME.
 (cd "$JTFRAME/src/jtframe" && go build -o /tmp/llapi-tools/jtframe .)
+jtframe mra cps1 --skipROM
+test -s "$CORES/cps1/hdl/jtcps1_header.v"
 # Decode no game ROMs. Keep strict JTFRAME and the separate five-category gate.
 unset JTFRAME_EASY_STA JTFRAME_NOSTA
 rm -f release/mister/jtcps1.rbf pilot-reports/accepted-seed.txt \
