@@ -1,0 +1,25 @@
+--- a/modules/jtframe/target/mister/cfgstr
++++ b/modules/jtframe/target/mister/cfgstr
+@@ -44,7 +44,7 @@
+ {{ if .JTFRAME_OSD_VOL }}           O67,FX volume,high,highest,lowest,low; {{ end }}
+ {{ if .JTFRAME_OSD_TEST }}          OA,Service mode,Off,On; {{ end }}
+ {{ if .JTFRAME_DIAL }}              o03,Sensitivity,high,highest,lowest,low;{{end}}
+-{{ if .JTFRAME_LEVER }}             oU,Gear button,Toggle,Hold;{{end}}
++{{ if .JTFRAME_LEVER }}             {{ if .JTFRAME_POLE_ENHANCED }}o5{{ else }}oU{{ end }},Gear button,Toggle,Hold;{{end}}
+ {{ if .JTFRAME_LLAPI }} oTV,Serial port,LLAPI 2P,SATURN 1P,DB9 1P,DB15 2P,SNES 2P{{ if .JTFRAME_SNAC_PCE_NES }},PCE 1P,NES 2P{{ end }};
+ {{ if .JTFRAME_ENHANCED_CONTROLS }}
+ P1OT,Pause dim,Off,On;
+--- a/modules/jtframe/hdl/jtframe_board.v
++++ b/modules/jtframe/hdl/jtframe_board.v
+@@ -601,7 +601,11 @@
+     .dial_raw_en    ( dial_raw_en     ),
+     .dial_reverse   ( dial_reverse    ),
+     .sensty         ( sensty          ),
++`ifdef JTFRAME_POLE_ENHANCED
++    .lever_hold     ( status[37]      ),
++`else
+     .lever_hold     ( status[62]      ), // JTFRAME_LEVER, see doc/osd.md
++`endif
+ 
+     .soft_rst       ( soft_rst        ),
+ 
