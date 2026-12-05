@@ -64,7 +64,23 @@ jobs:
         run: |
           python3 -c 'from pathlib import Path; m = bytes.fromhex(Path("jtcores/cores/ktiger/mister/cfgstr.hex").read_text()); assert all(x in m for x in (b"Enhanced Core: 2.2", b"LLAPI Driver: 1.2", b"Button A / Shot"))'
           mkdir -p install
-          cp jtcores/release/mister/jtktiger.rbf install/
+          mkdir -p install/_Arcade/cores
+          cp jtcores/release/mister/jtktiger.rbf install/_Arcade/cores/jtktiger_llapi22.rbf
+          python3 - <<'PYMRA'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          expected = {"twincobr", "fshark"}
+          for path in Path(".github/ktiger-enhanced2/mras").glob("*.mra"):
+              raw = path.read_bytes()
+              root = ET.fromstring(raw)
+              expected.remove(root.findtext("setname"))
+              assert root.findtext("rbf") == "jtktiger"
+              assert root.find("buttons").get("names").startswith("Shot,Bomb,")
+              assert b"jtbeta.zip" not in raw
+              (Path("install/_Arcade") / path.name).write_bytes(raw.replace(
+                  b"<rbf>jtktiger</rbf>", b"<rbf>jtktiger_llapi22</rbf>"))
+          assert not expected
+          PYMRA
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: ktiger-Enhanced-2.2
