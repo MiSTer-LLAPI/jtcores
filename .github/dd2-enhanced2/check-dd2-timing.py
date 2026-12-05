@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 import re
 
-reports = list(Path('cores/dd/mister').rglob('jtdd2.sta.rpt'))
+reports = list(Path('cores/dd2/mister').rglob('jtdd2.sta.rpt'))
 if len(reports) != 1:
     raise SystemExit(f'Expected one timing report, found {len(reports)}')
 report = reports[0].read_text(errors='replace')
