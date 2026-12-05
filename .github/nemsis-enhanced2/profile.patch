@@ -1,0 +1,145 @@
+--- a/modules/jtframe/target/mister/cfgstr
++++ b/modules/jtframe/target/mister/cfgstr
+@@ -44,7 +44,7 @@
+ {{ if .JTFRAME_OSD_VOL }}           O67,FX volume,high,highest,lowest,low; {{ end }}
+ {{ if .JTFRAME_OSD_TEST }}          OA,Service mode,Off,On; {{ end }}
+ {{ if .JTFRAME_DIAL }}              o03,Sensitivity,high,highest,lowest,low;{{end}}
+-{{ if .JTFRAME_LEVER }}             oU,Gear button,Toggle,Hold;{{end}}
++{{ if .JTFRAME_LEVER }}             {{ if .JTFRAME_NEMSIS_ENHANCED }}o5{{ else }}oU{{ end }},Gear button,Toggle,Hold;{{end}}
+ {{ if .JTFRAME_LLAPI }} oTV,Serial port,LLAPI 2P,SATURN 1P,DB9 1P,DB15 2P,SNES 2P{{ if .JTFRAME_SNAC_PCE_NES }},PCE 1P,NES 2P{{ end }};
+ {{ if .JTFRAME_ENHANCED_CONTROLS }}
+ P1OT,Pause dim,Off,On;
+@@ -54,7 +54,7 @@
+ D8P2OPQ,P1 Speed,Normal,Slow,Fast;
+ D7P2ON,P2 Autofire,Off,Hold;
+ D9P2ORS,P2 Speed,Normal,Slow,Fast;
+-P2-,Repeats: Button A / Fire;
++P2-,Repeats: Button B / Fire;
+ P2-,LLAPI: BTN4 / SNES: X;
+ P2-,Saturn X / MD6 X;
+ P2-,DB15: D;
+--- a/modules/jtframe/hdl/jtframe_board.v
++++ b/modules/jtframe/hdl/jtframe_board.v
+@@ -601,7 +601,11 @@
+     .dial_raw_en    ( dial_raw_en     ),
+     .dial_reverse   ( dial_reverse    ),
+     .sensty         ( sensty          ),
++`ifdef JTFRAME_NEMSIS_ENHANCED
++    .lever_hold     ( status[37]      ),
++`else
+     .lever_hold     ( status[62]      ), // JTFRAME_LEVER, see doc/osd.md
++`endif
+ 
+     .soft_rst       ( soft_rst        ),
+ 
+--- a/modules/jtframe/target/mister/hdl/jtframe_mister.sv
++++ b/modules/jtframe/target/mister/hdl/jtframe_mister.sv
+@@ -477,6 +477,16 @@
+     .ioctl_addr(ioctl_addr), .ioctl_dout(ioctl_dout),
+     .six_button_cab(six_button_cab), .six_button_sys(six_button_sys)
+ );
++`elsif JTFRAME_NEMSIS_ENHANCED
++reg six_button_cab = 1;
++(* async_reg="true" *) reg racing_meta = 1, six_button_sys = 1;
++always @(posedge clk_rom)
++    if (ioctl_rom && ioctl_wr && ioctl_addr == 0)
++        six_button_cab <= ioctl_dout[0];
++always @(posedge clk_sys) begin
++    racing_meta <= six_button_cab;
++    six_button_sys <= racing_meta;
++end
+ `else
+ wire six_button_cab = 0, six_button_sys = 0;
+ `endif
+@@ -603,6 +613,9 @@
+ jtframe_serial_arcade #(.BUTTONS(BUTTONS)) u_serial(
+     .clk_50(clk_llapi),.clk_sys(clk_sys),.rst(rst),.vblank(~LVBL),
+     .repoll_off(status[24]),.mode(status[63:61]),.db15_drive(db15_en),
++`ifdef JTFRAME_NEMSIS_ENHANCED
++    .disable_turbo(six_button_sys),
++`endif
+     .autofire_enable(status[8] && !six_button_sys),.autofire_toggle(1'b0),
+ `ifdef JTFRAME_ENHANCED_CONTROLS
+     .loss_resume(status[30]),.loss_paused(enhanced_loss_paused),.loss_countdown(enhanced_loss_countdown),.loss_players(enhanced_loss_players),
+--- a/modules/jtframe/target/mister/hdl/jtframe_serial_arcade.sv
++++ b/modules/jtframe/target/mister/hdl/jtframe_serial_arcade.sv
+@@ -6,6 +6,9 @@
+ module jtframe_serial_arcade #(parameter BUTTONS=3)(
+     input clk_50,clk_sys,rst,vblank,osd_active,repoll_off,
+     input autofire_enable,autofire_toggle,
++`ifdef JTFRAME_NEMSIS_ENHANCED
++    input disable_turbo,
++`endif
+ `ifdef JTFRAME_ENHANCED_CONTROLS
+     input autofire_enable2,autofire_toggle2,
+     input [1:0] autofire_rate1,autofire_rate2,
+@@ -127,16 +130,23 @@
+         vblank_sys <= vblank_meta;
+         previous_vblank <= vblank_sys;
+     end
++`ifdef JTFRAME_NEMSIS_ENHANCED
++    localparam FIRE_BIT = 5;
++    wire turbo_allowed = !disable_turbo;
++`else
++    localparam FIRE_BIT = 4;
++    wire turbo_allowed = 1;
++`endif
+     wire snac_frame_tick = vblank_sys && !previous_vblank;
+     wire [6:0] snac_game1, snac_game2;
+     wire [1:0] snac_start, db_menu;
+     jtframe_snac_turbo #(.BUTTONS(BUTTONS)) turbo1(
+-        .clk(clk_sys), .reset(rst), .selected(snac_selected), .frame_tick(snac_frame_tick),
++        .clk(clk_sys), .reset(rst), .selected(snac_selected && turbo_allowed), .frame_tick(snac_frame_tick),
+         .osd(inhibit), .extra(extra1_sys), .extra_fire(game_extra1),
+         .pad(pad_sys), .game_pad(snac_game1),
+         .game_start(snac_start[0]), .db15_menu(db_menu[0]));
+     jtframe_snac_turbo #(.BUTTONS(BUTTONS)) turbo2(
+-        .clk(clk_sys), .reset(rst), .selected(dual_snac), .frame_tick(snac_frame_tick),
++        .clk(clk_sys), .reset(rst), .selected(dual_snac && turbo_allowed), .frame_tick(snac_frame_tick),
+         .osd(inhibit), .extra(extra2_sys), .extra_fire(game_extra2),
+         .pad(pad2_sys), .game_pad(snac_game2),
+         .game_start(snac_start[1]), .db15_menu(db_menu[1]));
+@@ -177,16 +187,16 @@
+     wire fire1,fire2;
+ `ifdef JTFRAME_ENHANCED_CONTROLS
+     wire [1:0] clear_af={2{!stable}} | ({2{active_sys==0}} & (~llapi_connected | llapi_type_changed));
+-    enhanced_autofire af1(clk_sys,rst,vb_sync,held[0],raw_joy1[4],inhibit,
++    enhanced_autofire af1(clk_sys,rst,vb_sync,held[0],raw_joy1[FIRE_BIT],inhibit,
+         effective_autofire,autofire_toggle,clear_af[0],autofire_rate1,fire1);
+-    enhanced_autofire af2(clk_sys,rst,vb_sync,held[1],raw_joy2[4],inhibit,
++    enhanced_autofire af2(clk_sys,rst,vb_sync,held[1],raw_joy2[FIRE_BIT],inhibit,
+         autofire_enable2 && autofire_available,autofire_toggle2,clear_af[1],autofire_rate2,fire2);
+ `else
+-    selectable_autofire af1(clk_sys,rst,vb_sync,held[0],raw_joy1[4],inhibit,effective_autofire,autofire_toggle,!stable || (active_sys==0 && !llapi_connected[0]),fire1);
+-    selectable_autofire af2(clk_sys,rst,vb_sync,held[1],raw_joy2[4],inhibit,effective_autofire,autofire_toggle,!stable || (active_sys==0 && !llapi_connected[1]),fire2);
+-`endif
+-    assign joy1={raw_joy1[15:5],fire1,raw_joy1[3:0]};
+-    assign joy2={raw_joy2[15:5],fire2,raw_joy2[3:0]};
++    selectable_autofire af1(clk_sys,rst,vb_sync,held[0],raw_joy1[FIRE_BIT],inhibit,effective_autofire,autofire_toggle,!stable || (active_sys==0 && !llapi_connected[0]),fire1);
++    selectable_autofire af2(clk_sys,rst,vb_sync,held[1],raw_joy2[FIRE_BIT],inhibit,effective_autofire,autofire_toggle,!stable || (active_sys==0 && !llapi_connected[1]),fire2);
++`endif
++    assign joy1={raw_joy1[15:FIRE_BIT+1],fire1,raw_joy1[FIRE_BIT-1:0]};
++    assign joy2={raw_joy2[15:FIRE_BIT+1],fire2,raw_joy2[FIRE_BIT-1:0]};
+ `else
+     assign joy1=raw_joy1;assign joy2=raw_joy2;
+ `endif
+--- a/modules/jtframe/target/mister/hdl/jtframe_snac_turbo.sv
++++ b/modules/jtframe/target/mister/hdl/jtframe_snac_turbo.sv
+@@ -20,7 +20,7 @@
+     wire single = |(actions & ACTION_MASK) && (actions & (actions - 6'd1)) == 0;
+     wire start = pad[7];
+     // Directions and coin can take part in the original menu/coin shortcuts.
+-    wire candidate = single && !pad[8] && !pad[2];
++    wire candidate = selected && single && !pad[8] && !pad[2];
+     reg [5:0] prev_actions, programmed;
+     reg prev_start, reserved, valid_press, prev_sample, stable_down;
+     reg [1:0] taps;
+@@ -82,7 +82,7 @@
+             if (reset || !selected || osd || !actions[i] || !programmed[i]) phase <= 0;
+             else if (frame_tick) phase <= phase + 1'b1;
+         end
+-        assign fire[i] = actions[i] && (!programmed[i] || !phase[1] || game_start);
++        assign fire[i] = actions[i] && (!selected || !programmed[i] || !phase[1] || game_start);
+     end endgenerate
+     assign game_pad = {fire[2:0], pad[3:0]};
+     assign extra_fire = fire[5:3];
