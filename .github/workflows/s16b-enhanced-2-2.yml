@@ -53,6 +53,10 @@ jobs:
             "$hdl/jtframe_llapi_arcade.sv" "$hdl/jtframe_snac_turbo.sv" \
             "$hdl/jtframe_llapi_protocol.sv" "$hdl/joydb15.v"
           vvp -N /tmp/s16b-snac
+          iverilog -g2012 -DJTFRAME_ENHANCED_CONTROLS -DJTFRAME_LLAPI_HOLD_AUTOFIRE \
+            -DJTFRAME_S16B_AUTOFIRE_MENU -s cabinet_autofire_tb -o /tmp/s16b-cabinet \
+            .github/s16b-enhanced2/cabinet_autofire_tb.sv "$hdl/jtframe_serial_arcade.sv"
+          vvp -N /tmp/s16b-cabinet
       - name: Compile Sega System 16B and accept only positive timing margins
         working-directory: jtcores
         run: |
@@ -62,7 +66,7 @@ jobs:
             bash tests/llapi/build-s16b.sh'
       - name: Verify menu and package test RBF
         run: |
-          python3 -c 'from pathlib import Path; m = bytes.fromhex(Path("jtcores/cores/s16b/mister/cfgstr.hex").read_text()); assert all(x in m for x in (b"Enhanced Core: 2.2", b"LLAPI Driver: 1.2", b"Hold Button A to repeat"))'
+          python3 -c 'from pathlib import Path; m = bytes.fromhex(Path("jtcores/cores/s16b/mister/cfgstr.hex").read_text()); assert all(x in m for x in (b"Enhanced Core: 2.2", b"LLAPI Driver: 1.2", b"Hold Button A to repeat", b"P3 Autofire", b"P4 Autofire"))'
           mkdir -p install
           cp jtcores/release/mister/jts16b.rbf install/
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

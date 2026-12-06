@@ -378,7 +378,7 @@ index 3414ba8..1576a80 100644
      get:
        - jtframe_mister_cartsave.v
 diff --git a/modules/jtframe/target/mister/cfgstr b/modules/jtframe/target/mister/cfgstr
-index d68c3d7..df2bb63 100644
+index d68c3d7..2da7458 100644
 --- a/modules/jtframe/target/mister/cfgstr
 +++ b/modules/jtframe/target/mister/cfgstr
 @@ -11,8 +11,8 @@
@@ -401,7 +401,7 @@ index d68c3d7..df2bb63 100644
                             H6O9,Sinden Crosshair,Off,On;
                             H6o03,Lightgun Sensitivity,high,highest,lowest,low;{{ end }}
  P1oEF,Scale,Normal,V-Integer,Narrower HV-Integer,Wider HV-Integer;
-@@ -45,12 +45,66 @@ d5P1oAD,Crop Offset,0,2,4,8,10,12,-12,-10,-8,-6,-4,-2;
+@@ -45,12 +45,70 @@ d5P1oAD,Crop Offset,0,2,4,8,10,12,-12,-10,-8,-6,-4,-2;
  {{ if .JTFRAME_OSD_TEST }}          OA,Service mode,Off,On; {{ end }}
  {{ if .JTFRAME_DIAL }}              o03,Sensitivity,high,highest,lowest,low;{{end}}
  {{ if .JTFRAME_LEVER }}             oU,Gear button,Toggle,Hold;{{end}}
@@ -414,6 +414,10 @@ index d68c3d7..df2bb63 100644
 +D8P2OPQ,P1 Speed,Normal,Slow,Fast;
 +D7P2ON,P2 Autofire,Off,Hold;
 +D9P2ORS,P2 Speed,Normal,Slow,Fast;
++HFP2O[80],P3 Autofire,Off,Hold;
++HFP2O[82:81],P3 Speed,Normal,Slow,Fast;
++HDP2O[83],P4 Autofire,Off,Hold;
++HDP2O[85:84],P4 Speed,Normal,Slow,Fast;
 +P2-,Hold Button A to repeat;
 +P2-,SNAC: hold button + Start x3;
 +P2-,Repeat to turn turbo off;
@@ -1775,7 +1779,7 @@ index 0000000..6b8837e
 +    end
 +endmodule
 diff --git a/modules/jtframe/target/mister/hdl/jtframe_mister.sv b/modules/jtframe/target/mister/hdl/jtframe_mister.sv
-index 132ee8b..d419e2a 100644
+index 132ee8b..9fddd45 100644
 --- a/modules/jtframe/target/mister/hdl/jtframe_mister.sv
 +++ b/modules/jtframe/target/mister/hdl/jtframe_mister.sv
 @@ -11,6 +11,10 @@ module jtframe_mister #(parameter
@@ -1825,7 +1829,7 @@ index 132ee8b..d419e2a 100644
      .uart_en        ( uart_en        )
  );
  
-@@ -449,16 +461,68 @@ jtframe_resync u_resync(
+@@ -449,16 +461,93 @@ jtframe_resync u_resync(
  reg         framebuf_flip;      // extra OSD options for rotation, bit 0 = rotate, bit 1 = flip
  
  // OSD option visibility. This is linked to the d(D) and h(H) prefixes in cfgstr
@@ -1848,6 +1852,25 @@ index 132ee8b..d419e2a 100644
 +`else
 +wire six_button_cab = 0, six_button_sys = 0;
 +`endif
++`ifdef JTFRAME_S16B_AUTOFIRE_MENU
++wire [1:0] s16b_extra_players;
++wire [15:0] s16b_joystick3, s16b_joystick4;
++jts16b_autofire_cabinet u_s16b_af_cab(
++    .clk_rom(clk_rom), .clk_sys(clk_sys), .ioctl_rom(ioctl_rom),
++    .ioctl_wr(ioctl_wr), .ioctl_addr(ioctl_addr), .ioctl_dout(ioctl_dout),
++    .extra_players(s16b_extra_players)
++);
++jts16b_extra_autofire u_s16b_af_p3(
++    .clk(clk_sys), .rst(rst), .frame(~LVBL), .osd(OSD_STATUS),
++    .enable(s16b_extra_players[0] && hps_status_full[80]),
++    .rate(hps_status_full[82:81]), .raw_pad(joystick3), .game_pad(s16b_joystick3)
++);
++jts16b_extra_autofire u_s16b_af_p4(
++    .clk(clk_sys), .rst(rst), .frame(~LVBL), .osd(OSD_STATUS),
++    .enable(s16b_extra_players[1] && hps_status_full[83]),
++    .rate(hps_status_full[85:84]), .raw_pad(joystick4), .game_pad(s16b_joystick4)
++);
++`endif
  wire [15:0] status_menumask; // a high value hides the menu item
  wire        vertical, db15_osd_combo_en;
  
@@ -1860,12 +1883,18 @@ index 132ee8b..d419e2a 100644
 -       status_menumask[7]    = ~crt_on, // extra CRT height/filter options in the Video page
 +       status_menumask[15] = ~crt_on,
 +`else
++`ifdef JTFRAME_S16B_AUTOFIRE_MENU
++       status_menumask[15] = ~s16b_extra_players[0],
++`else
 +       status_menumask[15] = 0,
++`endif
 +`endif
 +`else
 +assign status_menumask[15:14] = 0,
 +`endif
-+`ifdef JTFRAME_ENHANCED_CONTROLS
++`ifdef JTFRAME_S16B_AUTOFIRE_MENU
++       status_menumask[13] = ~s16b_extra_players[1],
++`elsif JTFRAME_ENHANCED_CONTROLS
 +       status_menumask[13] = status_menumask[7] || !(status[8] || status[23]),
 +`else
 +       status_menumask[13] = 0,
@@ -1884,7 +1913,8 @@ index 132ee8b..d419e2a 100644
 +`ifdef JTFRAME_ENHANCED_CONTROLS
 +       status_menumask[8] = status_menumask[7] || !status[8],
 +       status_menumask[9] = status_menumask[7] || !status[23],
-+`else
+ `else
+-       status_menumask[7]    = 0,
 +       status_menumask[9] = 0,
 +       status_menumask[8] = ~(db15_en | uart_en),
 +`endif
@@ -1892,13 +1922,12 @@ index 132ee8b..d419e2a 100644
 +       status_menumask[7] = status[63:61]>=5 || six_button_cab,
 +`elsif JTFRAME_CRT480I
 +       status_menumask[7] = ~crt_on,
- `else
--       status_menumask[7]    = 0,
++`else
 +       status_menumask[7] = 0,
  `endif
         status_menumask[6]    = ~lightgun_en, // sinden lightgun borders
         status_menumask[5]    = crop_ok, // video crop options
-@@ -529,7 +593,36 @@ wire [7:0] hps_din;
+@@ -529,7 +618,36 @@ wire [7:0] hps_din;
  wire [15:0] joyusb_1, joyusb_2;
  
  
@@ -1936,7 +1965,7 @@ index 132ee8b..d419e2a 100644
  assign db15_en  = status[37];
  jtframe_joymux #(.BUTTONS(BUTTONS)) u_joymux(
      .rst        ( rst       ),
-@@ -548,11 +641,6 @@ jtframe_joymux #(.BUTTONS(BUTTONS)) u_joymux(
+@@ -548,11 +666,6 @@ jtframe_joymux #(.BUTTONS(BUTTONS)) u_joymux(
      .joymux_1   ( joystick1 ),
      .joymux_2   ( joystick2 )
  );
@@ -1948,7 +1977,7 @@ index 132ee8b..d419e2a 100644
  `endif
  
  `ifdef JTFRAME_SHADOW
-@@ -761,13 +849,25 @@ end else begin: g_no_capture
+@@ -761,13 +874,25 @@ end else begin: g_no_capture
  end endgenerate
  
  hps_io #(
@@ -1974,7 +2003,7 @@ index 132ee8b..d419e2a 100644
  
      .buttons         ( buttons        ),
  `ifdef JTFRAME_CRT480I
-@@ -1054,6 +1154,11 @@ jtframe_board #(
+@@ -1054,6 +1179,11 @@ jtframe_board #(
      .SDRAMW                ( SDRAMW               ),
      .MISTER                ( 1                    )
  ) u_board(
@@ -1986,7 +2015,19 @@ index 132ee8b..d419e2a 100644
      .rst            ( rst             ),
      .rst_n          ( rst_n           ),
      .capture_pause  ( 1'b0            ),
-@@ -1103,8 +1208,13 @@ jtframe_board #(
+@@ -1096,15 +1226,25 @@ jtframe_board #(
+     .ps2_kbd_data   ( ps2_kbd_data    ),
+     .board_joystick1( joystick1       ),
+     .board_joystick2( joystick2       ),
++`ifdef JTFRAME_S16B_AUTOFIRE_MENU
++    .board_joystick3( s16b_joystick3  ),
++    .board_joystick4( s16b_joystick4  ),
++`else
+     .board_joystick3( joystick3       ),
+     .board_joystick4( joystick4       ),
++`endif
+     .joy_aux_en     ( 1'b1            ),
+     .joyana_l1      ( joyana_l1       ),
      .joyana_r1      ( joyana_r1       ),
      .joyana_l2      ( joyana_l2       ),
      .joyana_r2      ( joyana_r2       ),
@@ -2000,7 +2041,7 @@ index 132ee8b..d419e2a 100644
      .game_joystick1 ( game_joystick1  ),
      .game_joystick2 ( game_joystick2  ),
      .game_joystick3 ( game_joystick3  ),
-@@ -1151,7 +1261,12 @@ jtframe_board #(
+@@ -1151,7 +1291,12 @@ jtframe_board #(
      .rotate         ( rotate          ),
      .rot_osdonly    (                 ),
      // LED
@@ -2058,10 +2099,10 @@ index c45c040..0de5bf7 100644
 +`endif
 diff --git a/modules/jtframe/target/mister/hdl/jtframe_serial_arcade.sv b/modules/jtframe/target/mister/hdl/jtframe_serial_arcade.sv
 new file mode 100644
-index 0000000..44a076f
+index 0000000..3423cb6
 --- /dev/null
 +++ b/modules/jtframe/target/mister/hdl/jtframe_serial_arcade.sv
-@@ -0,0 +1,445 @@
+@@ -0,0 +1,487 @@
 +// SPDX-License-Identifier: GPL-3.0-or-later
 +// Optional digital SNAC readers for the 1943 LLAPI pilot.
 +// USER pin assignments follow MiSTer-devel SNES, Genesis and Saturn cores.
@@ -2505,6 +2546,48 @@ index 0000000..44a076f
 + end
 +end
 +assign fire=!rst && !inhibit && (manual_fire || (active && phase));
++endmodule
++`endif
++
++`ifdef JTFRAME_S16B_AUTOFIRE_MENU
++module jts16b_autofire_cabinet(
++    input clk_rom,clk_sys,ioctl_rom,ioctl_wr,
++    input [26:0] ioctl_addr,
++    input [7:0] ioctl_dout,
++    output reg [1:0] extra_players=0
++);
++    reg [1:0] cabinet_players=0;
++    (* async_reg="true" *) reg [1:0] cabinet_meta=0;
++    always @(posedge clk_rom) begin
++        if(ioctl_rom && ioctl_wr) begin
++            if(ioctl_addr==0)
++                cabinet_players <= 0;
++            else if(ioctl_addr==27'h18) begin
++                // The System 16B game ID selects the physical input layout.
++                case(ioctl_dout)
++                    8'h16: cabinet_players <= 2'b01; // Bullet, 3P
++                    8'h13,8'h14: cabinet_players <= 2'b11; // Passing Shot, Center Court, Dunk Shot
++                    default: cabinet_players <= 0;
++                endcase
++            end
++        end
++    end
++    always @(posedge clk_sys) begin
++        cabinet_meta <= cabinet_players;
++        extra_players <= cabinet_meta;
++    end
++endmodule
++
++module jts16b_extra_autofire(
++    input clk,rst,frame,osd,enable,
++    input [1:0] rate,
++    input [15:0] raw_pad,
++    output [15:0] game_pad
++);
++    wire fire;
++    enhanced_autofire repeat_shot(clk,rst,frame,raw_pad[4],raw_pad[4] && !enable,
++        osd,enable,1'b0,1'b0,rate,fire);
++    assign game_pad={raw_pad[15:5],fire,raw_pad[3:0]};
 +endmodule
 +`endif
 diff --git a/modules/jtframe/target/mister/hdl/jtframe_snac_turbo.sv b/modules/jtframe/target/mister/hdl/jtframe_snac_turbo.sv
