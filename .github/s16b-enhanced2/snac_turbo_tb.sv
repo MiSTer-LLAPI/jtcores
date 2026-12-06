@@ -2,18 +2,20 @@
 // Dedicated LLAPI Hold and speed tests run separately in autofire_tb.
 module snac_turbo_tb;
     reg clk=0, rst=1, vb=0, osd=0;
+    reg af1=0, af2=0;
+    reg [1:0] rate1=0, rate2=0;
     reg [2:0] mode=0;
     reg [8:0] p1=0, p2=0;
     wire [15:0] joy1,joy2;
     wire [3:0] start,coin;
     wire menu;
     always #5 clk=~clk;
-    jtframe_serial_arcade #(.BUTTONS(3)) dut(
+    jtframe_serial_arcade #(.BUTTONS(5)) dut(
         .clk_50(clk),.clk_sys(clk),.rst(rst),.vblank(vb),.osd_active(osd),
         .repoll_off(1'b0),.mode(mode),.usb1(16'h08),.usb2(16'h04),.user_in(7'h7f),
-        .info_clk(clk),.autofire_enable(1'b0),.autofire_enable2(1'b0),
-        .autofire_toggle(1'b0),.autofire_toggle2(1'b0),.autofire_rate1(2'd0),
-        .autofire_rate2(2'd0),.loss_resume(1'b0),
+        .info_clk(clk),.autofire_enable(af1),.autofire_enable2(af2),
+        .autofire_toggle(1'b0),.autofire_toggle2(1'b0),.autofire_rate1(rate1),
+        .autofire_rate2(rate2),.loss_resume(1'b0),
         .joy1(joy1),.joy2(joy2),.start(start),.coin(coin),.osd_request(menu));
     task settle; repeat(8) @(negedge clk); endtask
     task frame; begin vb=1; settle; vb=0; settle; end endtask
@@ -98,6 +100,19 @@ module snac_turbo_tb;
         repeat(2) tap(1); check_button(1,4,12);
         tap(1); check_button(1,4,6);
         rst=1; settle; rst=0; settle; check_button(1,4,12);
+        p1=0; p2=0; af1=1; settle;
+        p1='h70; p2='h70; settle;
+        check_button(1,4,6);
+        check_button(2,4,12);
+        check_button(1,5,12);
+        check_button(1,6,12);
+        p1=0; p2=0; af2=1; rate2=2; settle;
+        p1='h10; p2='h10; settle;
+        check_button(2,4,6);
+        p1=0; p2=0; settle;
+        check_button(1,4,0);
+        check_button(2,4,0);
+        $display("PASS: P1/P2 menu hold, release and manual action passthrough");
         $display("PASS: SNAC per-button toggle on/off, 6 interfaces, independent P1/P2, USB/LLAPI passthrough, OSD/coin/Start, release, bounce, reset and mode changes");
         $finish;
     end

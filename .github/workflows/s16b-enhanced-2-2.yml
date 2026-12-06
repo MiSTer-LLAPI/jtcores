@@ -48,7 +48,7 @@ jobs:
           fi
           hdl=jtcores/modules/jtframe/target/mister/hdl
           iverilog -g2012 -DJTFRAME_ENHANCED_CONTROLS -DJTFRAME_ENHANCED_FIXED_OPTIONS \
-            -DJTFRAME_LLAPI_HOLD_AUTOFIRE -s snac_turbo_tb -o /tmp/s16b-snac \
+            -DJTFRAME_LLAPI_HOLD_AUTOFIRE -DJTFRAME_LLAPI_EXTRA_ACTIONS -DJTFRAME_SNAC_TURBO_MASK=15 -s snac_turbo_tb -o /tmp/s16b-snac \
             .github/s16b-enhanced2/snac_turbo_tb.sv "$hdl/jtframe_serial_arcade.sv" \
             "$hdl/jtframe_llapi_arcade.sv" "$hdl/jtframe_snac_turbo.sv" \
             "$hdl/jtframe_llapi_protocol.sv" "$hdl/joydb15.v"

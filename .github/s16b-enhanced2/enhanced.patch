@@ -2240,9 +2240,9 @@ index 0000000..44a076f
 +    wire fire1,fire2;
 +`ifdef JTFRAME_ENHANCED_CONTROLS
 +    wire [1:0] clear_af={2{!stable}} | ({2{active_sys==0}} & (~llapi_connected | llapi_type_changed));
-+    enhanced_autofire af1(clk_sys,rst,vb_sync,held[0],raw_joy1[4],inhibit,
++    enhanced_autofire af1(clk_sys,rst,vb_sync,held[0],raw_joy1[4] && !effective_autofire,inhibit,
 +        effective_autofire,autofire_toggle,clear_af[0],autofire_rate1,fire1);
-+    enhanced_autofire af2(clk_sys,rst,vb_sync,held[1],raw_joy2[4],inhibit,
++    enhanced_autofire af2(clk_sys,rst,vb_sync,held[1],raw_joy2[4] && !(autofire_enable2 && autofire_available),inhibit,
 +        autofire_enable2 && autofire_available,autofire_toggle2,clear_af[1],autofire_rate2,fire2);
 +`else
 +    selectable_autofire af1(clk_sys,rst,vb_sync,held[0],raw_joy1[4],inhibit,effective_autofire,autofire_toggle,!stable || (active_sys==0 && !llapi_connected[0]),fire1);
