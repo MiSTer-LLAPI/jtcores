@@ -401,7 +401,7 @@ index d68c3d7..df2bb63 100644
                             H6O9,Sinden Crosshair,Off,On;
                             H6o03,Lightgun Sensitivity,high,highest,lowest,low;{{ end }}
  P1oEF,Scale,Normal,V-Integer,Narrower HV-Integer,Wider HV-Integer;
-@@ -45,12 +45,69 @@ d5P1oAD,Crop Offset,0,2,4,8,10,12,-12,-10,-8,-6,-4,-2;
+@@ -45,12 +45,66 @@ d5P1oAD,Crop Offset,0,2,4,8,10,12,-12,-10,-8,-6,-4,-2;
  {{ if .JTFRAME_OSD_TEST }}          OA,Service mode,Off,On; {{ end }}
  {{ if .JTFRAME_DIAL }}              o03,Sensitivity,high,highest,lowest,low;{{end}}
  {{ if .JTFRAME_LEVER }}             oU,Gear button,Toggle,Hold;{{end}}
@@ -414,10 +414,7 @@ index d68c3d7..df2bb63 100644
 +D8P2OPQ,P1 Speed,Normal,Slow,Fast;
 +D7P2ON,P2 Autofire,Off,Hold;
 +D9P2ORS,P2 Speed,Normal,Slow,Fast;
-+P2-,Repeats: Button A;
-+P2-,LLAPI: BTN4 / SNES: X;
-+P2-,Saturn X / MD6 X;
-+P2-,DB15: D;
++P2-,Hold Button A to repeat;
 +P2-,SNAC: hold button + Start x3;
 +P2-,Repeat to turn turbo off;
 +{{ end }}
@@ -2064,7 +2061,7 @@ new file mode 100644
 index 0000000..44a076f
 --- /dev/null
 +++ b/modules/jtframe/target/mister/hdl/jtframe_serial_arcade.sv
-@@ -0,0 +1,446 @@
+@@ -0,0 +1,445 @@
 +// SPDX-License-Identifier: GPL-3.0-or-later
 +// Optional digital SNAC readers for the 1943 LLAPI pilot.
 +// USER pin assignments follow MiSTer-devel SNES, Genesis and Saturn cores.
@@ -2237,10 +2234,9 @@ index 0000000..44a076f
 +    (* async_reg="true" *) reg [1:0] db_af_meta=0,db_af_sys=0;
 +    always @(posedge clk_sys) begin db_af_meta<=db_af;db_af_sys<=db_af_meta;end
 +    // Two-button SNAC pads have no spare autofire control. Never consume manual fire.
-+    wire autofire_available=active_sys==0 || active_sys==2 || active_sys==3 || active_sys==4 || active_sys==1;
++    wire autofire_available=stable;
 +    wire effective_autofire=autofire_enable && autofire_available;
-+    wire [1:0] held=stable && !inhibit ?
-+        (active_sys==0 ? llapi_af : (active_sys==4 || active_sys==2 || (active_sys==1 && !AF_TWO_BUTTONS)) ? snac_af_sys : active_sys==1 && AF_TWO_BUTTONS ? {1'b0,pad_sys[6]} : active_sys==3 ? db_af_sys : 2'b0) : 2'b0;
++    wire [1:0] held=stable && !inhibit ? {raw_joy2[4],raw_joy1[4]} : 2'b0;
 +    wire fire1,fire2;
 +`ifdef JTFRAME_ENHANCED_CONTROLS
 +    wire [1:0] clear_af={2{!stable}} | ({2{active_sys==0}} & (~llapi_connected | llapi_type_changed));

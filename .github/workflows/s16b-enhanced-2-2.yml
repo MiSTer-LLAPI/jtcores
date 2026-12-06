@@ -62,7 +62,7 @@ jobs:
             bash tests/llapi/build-s16b.sh'
       - name: Verify menu and package test RBF
         run: |
-          python3 -c 'from pathlib import Path; m = bytes.fromhex(Path("jtcores/cores/s16b/mister/cfgstr.hex").read_text()); assert all(x in m for x in (b"Enhanced Core: 2.2", b"LLAPI Driver: 1.2", b"Button A"))'
+          python3 -c 'from pathlib import Path; m = bytes.fromhex(Path("jtcores/cores/s16b/mister/cfgstr.hex").read_text()); assert all(x in m for x in (b"Enhanced Core: 2.2", b"LLAPI Driver: 1.2", b"Hold Button A to repeat"))'
           mkdir -p install
           cp jtcores/release/mister/jts16b.rbf install/
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
