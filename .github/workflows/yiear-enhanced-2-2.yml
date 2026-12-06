@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = e379464c72b4d42536eb25f0c2051fa77fdf6a12
-          git submodule update --init --recursive --depth 1 modules/jt12 modules/vlm5030
+          git submodule update --init --recursive --depth 1 modules/jt12
           support="$GITHUB_WORKSPACE/.github/yiear-enhanced2"
           git apply --check "$support/enhanced.patch"
           git apply --whitespace=nowarn "$support/enhanced.patch"
