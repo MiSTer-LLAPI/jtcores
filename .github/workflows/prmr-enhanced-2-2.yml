@@ -33,10 +33,11 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = e379464c72b4d42536eb25f0c2051fa77fdf6a12
-          git submodule update --init --recursive --depth 1 modules/fx68k modules/jt51 modules/jt539
+          git submodule update --init --recursive --depth 1 modules/fx68k modules/jt51
           support="$GITHUB_WORKSPACE/.github/prmr-enhanced2"
           git apply --check "$support/enhanced.patch"
           git apply --whitespace=nowarn "$support/enhanced.patch"
+          python3 "$support/install-pcm.py" "$support/k054539"
           mkdir -p tests/llapi pilot-reports
           cp "$support/build-prmr.sh" "$support/check-prmr-timing.py" tests/llapi/
       - name: Validate official MRAs and simulate digital controller paths
@@ -53,6 +54,11 @@ jobs:
             "$hdl/jtframe_llapi_arcade.sv" "$hdl/jtframe_snac_turbo.sv" \
             "$hdl/jtframe_llapi_protocol.sv" "$hdl/joydb15.v"
           vvp -N /tmp/prmr-snac
+          mkdir -p jtcores/cores/prmr/mister
+          support="$PWD/.github/prmr-enhanced2"
+          cd jtcores/cores/prmr/mister
+          iverilog -g2012 -s pcm_tb -o /tmp/prmr-pcm ../hdl/k054539.v "$support/pcm_tb.sv"
+          vvp -N /tmp/prmr-pcm
       - name: Compile Premier Soccer and accept only positive timing margins
         working-directory: jtcores
         run: |
